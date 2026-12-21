@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<addon name="x4_copilot_probe_ui" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../ui/core/addon.xsd">
+  <environment type="menus">
+    <file name="ui/mission_telemetry.lua"/>
+    <file name="ui/market_telemetry.lua"/>
+    <file name="ui/mining_telemetry.lua"/>
+    <file name="ui/station_stock_telemetry.lua"/>
+    <file name="ui/shipyard_telemetry.lua"/>
+    <file name="ui/inventory_telemetry.lua"/>
+    <file name="ui/news_telemetry.lua"/>
+    <file name="ui/copilot_chat.lua"/>
+    <dependency name="sn_mod_support_apis"/>
+  </environment>
+</addon>

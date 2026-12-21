@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<diff>
+  <!-- This native branch is reached only when the player scout has no
+       unexplored positions left in the assigned area. -->
+  <add sel="//debug_text[@text=&quot;'blind tourist finished exploring %s %s in %s minutes.'.[$targetspace.class, $targetspace.knownname, (player.age - @$time_init) / 60s]&quot;]" pos="before">
+    <do_if value="this.isplayerowned and @this.assignedcontrolled.order.id == 'Explore' and $targetspace.isclass.sector">
+      <debug_text text="'X4COPILOT|v2|EXPLORE_COMPLETE|%1|%2|%3|%4'.[player.age, this.ship.idcode, $targetspace.knownname, this.ship.knownname]" context="false" filter="scripts"/>
+    </do_if>
+  </add>
+</diff>

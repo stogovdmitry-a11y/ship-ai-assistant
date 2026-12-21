@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<diff>
+  <!-- When a price-limited single buy/sell order cannot find a suitable offer,
+       report the native search failure once per running order, not each retry. -->
+  <add sel="/aiscript/attention/actions/do_if[@value='not @$tradeoffer or not @$amount']/do_if[@value='not @$failurereason']" pos="after">
+    <do_if value="this.isplayerowned and $gotrade and not @$tradeoffer and (@this.assignedcontrolled.order.id == 'SingleBuy' or @this.assignedcontrolled.order.id == 'SingleSell') and not $x4copilotTradeFailureReported?">
+      <set_value name="$x4copilotTradeFailureReported" exact="true"/>
+      <set_value name="$x4copilotStationCode" exact="'unavailable'"/>
+      <set_value name="$x4copilotStationName" exact="'unavailable'"/>
+      <do_if value="$locations.count == 1 and @$locations.{1}.isclass.station">
+        <set_value name="$x4copilotStationCode" exact="$locations.{1}.idcode"/>
+        <set_value name="$x4copilotStationName" exact="$locations.{1}.knownname"/>
+      </do_if>
+      <debug_text text="'X4COPILOT|v2|TRADE_FAILURE|%1|%2|%3|%4|%5|%6|%7|%8|%9'.[player.age, this.ship.idcode, if $sell then 'sell' else 'buy', if ($failurereason == {1045, 152} or $failurereason == {1045, 153}) then 'price_limit' else 'no_matching_offer', $x4copilotStationCode, $pricethreshold / 1Cr, $ware.name, $x4copilotStationName, this.ship.knownname]" context="false" filter="scripts"/>
+    </do_if>
+  </add>
+</diff>

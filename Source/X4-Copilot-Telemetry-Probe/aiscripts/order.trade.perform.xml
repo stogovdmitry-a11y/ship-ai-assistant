@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<diff>
+  <!-- The native order has reached its failure branch. Successful transactions
+       and manually cancelled orders never emit this notification. -->
+  <add sel="/aiscript/attention/actions/do_if[@value=&quot;$failreason != ''&quot;]/do_if[@value='@this.assignedcontrolled.order.isrunning']" pos="before">
+    <do_if value="this.isplayerowned and not @$traderesult and @$targetobject.isclass.station and @$tradedeal.ware and not @$tradedeal.iswareexchange">
+      <do_if value="$failreason == 'ERR_TRADEOFFER_INVALID' or $failreason == 'ERR_TRADEOFFER_RESERVED' or ($isbuying and $failreason == 'ERR_SELLER_NO_CARGO') or (not $isbuying and $failreason == 'ERR_NO_CARGO_SPACE')">
+        <debug_text text="'X4COPILOT|v2|TRADE_FAILURE|%1|%2|%3|offer_unavailable|%4|%5|%6|%7|%8'.[player.age, this.ship.idcode, if $isbuying then 'buy' else 'sell', $targetobject.idcode, $tradedeal.unitprice / 1Cr, $tradedeal.ware.name, $targetobject.knownname, this.ship.knownname]" context="false" filter="scripts"/>
+      </do_if>
+    </do_if>
+  </add>
+</diff>

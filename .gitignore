@@ -1,0 +1,24 @@
+# User data and locally downloaded models
+/Config/
+/Memory/
+/VoiceModels/
+/Backups/
+/RemoteExternalView/
+*.log
+*.zip
+*.wav
+*.ogg
+*.pt
+*.bin
+.env
+.env.*
+*.key
+*.pem
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.idea/
+.vscode/
+Thumbs.db
+Desktop.ini

@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="utf-8"?>
+<mdscript name="X4CopilotProbe" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="md.xsd">
+  <cues>
+    <cue name="Telemetry">
+      <delay exact="5s"/>
+      <actions>
+        <do_if value="player.entity.exists">
+          <set_value name="$Tick" exact="player.age"/>
+          <set_value name="$Sector" exact="'unavailable'"/>
+          <set_value name="$Ship" exact="'unavailable'"/>
+          <set_value name="$ID" exact="'unavailable'"/>
+          <set_value name="$Hull" exact="'unavailable'"/>
+          <set_value name="$Shield" exact="'unavailable'"/>
+          <do_if value="player.sector.exists">
+            <set_value name="$Sector" exact="player.sector.name"/>
+          </do_if>
+          <do_if value="player.ship.exists">
+            <set_value name="$Ship" exact="player.ship.name"/>
+            <set_value name="$ID" exact="player.ship.idcode"/>
+            <set_value name="$Hull" exact="player.ship.hullpercentage"/>
+            <set_value name="$Shield" exact="player.ship.shieldpercentage"/>
+          </do_if>
+          <debug_text text="'X4COPILOT|v2|STATE|%1|%2|%3|%4|%5|%6|%7'.[$Tick, player.money, $Sector, $Ship, $ID, $Hull, $Shield]" context="false" filter="scripts"/>
+          <set_value name="$MissionType" exact="'unavailable'"/>
+          <set_value name="$Waypoint" exact="'unavailable'"/>
+          <do_if value="player.hasactivemission">
+            <set_value name="$MissionType" exact="player.activemissiontype"/>
+            <do_if value="player.activemissionwaypoint.exists">
+              <set_value name="$Waypoint" exact="player.activemissionwaypoint.name"/>
+            </do_if>
+          </do_if>
+          <debug_text text="'X4COPILOT|v2|GUIDANCE|%1|%2|%3|%4'.[$Tick, player.hasactivemission, $MissionType, $Waypoint]" context="false" filter="scripts"/>
+        </do_if>
+        <reset_cue cue="this"/>
+      </actions>
+    </cue>
+    <cue name="FleetTelemetry">
+      <delay exact="30s"/>
+      <actions>
+        <do_if value="player.entity.exists">
+          <set_value name="$Tick" exact="player.age"/>
+          <find_ship name="$Ships" space="player.galaxy" multiple="true" recursive="true" required="false" masstraffic="false">
+            <match trueowner="faction.player"/>
+          </find_ship>
+          <set_value name="$Emitted" exact="[$Ships.count, 100].min"/>
+          <debug_text text="'X4COPILOT|v2|FLEET_BEGIN|%1|%2|%3'.[$Tick, $Ships.count, $Emitted]" context="false" filter="scripts"/>
+          <do_all exact="$Emitted" counter="$Index">
+            <set_value name="$FleetShip" exact="$Ships.{$Index}"/>
+            <set_value name="$Location" exact="'unavailable'"/>
+            <do_if value="$FleetShip.sector.exists">
+              <set_value name="$Location" exact="$FleetShip.sector.name"/>
+            </do_if>
+            <debug_text text="'X4COPILOT|v2|SHIP|%1|%2|%3|%4|%5|%6|%7'.[$Tick, $FleetShip.idcode, $FleetShip.name, $Location, $FleetShip.typename, $FleetShip.hullpercentage, $FleetShip.shieldpercentage]" context="false" filter="scripts"/>
+          </do_all>
+          <debug_text text="'X4COPILOT|v2|FLEET_END|%1'.[$Tick]" context="false" filter="scripts"/>
+        </do_if>
+        <reset_cue cue="this"/>
+      </actions>
+    </cue>
+    <cue name="RequestMissions">
+      <delay exact="15s"/>
+      <actions>
+        <do_if value="player.entity.exists">
+          <raise_lua_event name="'X4Copilot.RequestMissions'" param="player.age"/>
+        </do_if>
+        <reset_cue cue="this"/>
+      </actions>
+    </cue>
+    <cue name="MiningSectorConnections">
+      <delay exact="60s"/>
+      <actions>
+        <do_if value="player.entity.exists">
+          <set_value name="$Tick" exact="player.age"/>
+          <find_sector name="$KnownSectors" space="player.galaxy" multiple="true" known="true"/>
+          <set_value name="$Links" exact="[]"/>
+          <do_all exact="$KnownSectors.count" counter="$Index">
+            <set_value name="$Source" exact="$KnownSectors.{$Index}"/>
+            <find_sector_in_range name="$Neighbours" object="$Source" mindistance="1" maxdistance="1" multiple="true" known="true"/>
+            <do_all exact="$Neighbours.count" counter="$NeighbourIndex">
+              <append_to_list name="$Links" exact="[$Source.macro, $Neighbours.{$NeighbourIndex}.macro]"/>
+            </do_all>
+          </do_all>
+          <debug_text text="'X4COPILOT|v2|MINING_LINKS_BEGIN|%1|%2|%3'.[$Tick, $Links.count, $Links.count]" context="false" filter="scripts"/>
+          <do_all exact="$Links.count" counter="$LinkIndex">
+            <set_value name="$Link" exact="$Links.{$LinkIndex}"/>
+            <debug_text text="'X4COPILOT|v2|MINING_LINK|%1|%2|%3'.[$Tick, $Link.{1}, $Link.{2}]" context="false" filter="scripts"/>
+          </do_all>
+          <debug_text text="'X4COPILOT|v2|MINING_LINKS_END|%1'.[$Tick]" context="false" filter="scripts"/>
+        </do_if>
+        <reset_cue cue="this"/>
+      </actions>
+    </cue>
+    <cue name="RequestNewsOnChange" instantiate="true">
+      <conditions>
+        <check_any>
+          <event_faction_relation_range_changed/>
+          <event_contained_sector_changed_owner space="player.galaxy"/>
+          <event_diplomacy_event_operation_started/>
+          <event_diplomacy_event_operation_completed/>
+          <event_diplomacy_event_operation_aborted/>
+        </check_any>
+      </conditions>
+      <actions>
+        <do_if value="player.entity.exists">
+          <raise_lua_event name="'X4Copilot.RequestNews'" param="player.age"/>
+        </do_if>
+      </actions>
+    </cue>
+    <cue name="MissionTelemetry" instantiate="true">
+      <conditions>
+        <event_ui_triggered screen="'X4Copilot'" control="'telemetry'"/>
+      </conditions>
+      <actions>
+        <debug_text text="event.param3" context="false" filter="scripts"/>
+      </actions>
+    </cue>
+  </cues>
+</mdscript>

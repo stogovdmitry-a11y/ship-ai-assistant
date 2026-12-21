@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8"?>
+<mdscript name="X4CopilotChat" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="md.xsd">
+  <cues>
+    <cue name="HideShortcutListener">
+      <delay exact="2s"/>
+      <actions/>
+    </cue>
+    <cue name="OnHideShortcut" instantiate="true">
+      <conditions>
+        <event_cue_signalled/>
+      </conditions>
+      <!-- Keep the old callback for saves with a pending MD read. Lua now owns the shortcut pipe. -->
+      <actions/>
+    </cue>
+    <cue name="ShortcutEvent" instantiate="true">
+      <conditions>
+        <event_ui_triggered screen="'X4CopilotChat'" control="'shortcut'"/>
+      </conditions>
+      <actions>
+        <do_if value="event.param3 == 'HIDE'">
+          <debug_text text="'X4COPILOT HIDE SHORTCUT'" context="false" filter="scripts"/>
+        </do_if>
+        <do_elseif value="event.param3 == 'VOICE_DOWN'">
+          <debug_text text="'X4COPILOT VOICE DOWN'" context="false" filter="scripts"/>
+        </do_elseif>
+        <do_elseif value="event.param3 == 'VOICE_UP'">
+          <debug_text text="'X4COPILOT VOICE UP'" context="false" filter="scripts"/>
+        </do_elseif>
+        <do_elseif value="event.param3 == 'READY'">
+          <debug_text text="'X4COPILOT HIDE PIPE READY'" context="false" filter="scripts"/>
+        </do_elseif>
+      </actions>
+    </cue>
+    <cue name="Ready" instantiate="true">
+      <conditions>
+        <event_ui_triggered screen="'X4CopilotChat'" control="'ready'"/>
+      </conditions>
+      <actions>
+        <debug_text text="'X4COPILOT CHAT READY: %1'.[event.param3]" context="false" filter="scripts"/>
+      </actions>
+    </cue>
+    <cue name="ChatMode" instantiate="true">
+      <conditions>
+        <event_ui_triggered screen="'X4CopilotChat'" control="'mode'"/>
+      </conditions>
+      <actions>
+        <debug_text text="'X4COPILOT CHAT MODE: %1'.[event.param3]" context="false" filter="scripts"/>
+      </actions>
+    </cue>
+    <cue name="Ask" instantiate="true">
+      <conditions>
+        <event_ui_triggered screen="'X4CopilotChat'" control="'ask'"/>
+      </conditions>
+      <actions>
+        <debug_text text="'X4COPILOT CHAT ASK'" context="false" filter="scripts"/>
+        <signal_cue_instantly cue="md.Named_Pipes.Write" param="table[$pipe='x4_copilot_chat', $msg=event.param3, $cue=OnWrite, $time=10s]"/>
+      </actions>
+    </cue>
+    <cue name="OnWrite" instantiate="true">
+      <conditions>
+        <event_cue_signalled/>
+      </conditions>
+      <actions>
+        <debug_text text="'X4COPILOT CHAT WRITE: %1'.[event.param]" context="false" filter="scripts"/>
+        <do_if value="event.param == 'SUCCESS'">
+          <signal_cue_instantly cue="md.Named_Pipes.Read" param="table[$pipe='x4_copilot_chat', $cue=OnRead, $time=120s, $cancel_on_timeout=true]"/>
+        </do_if>
+        <do_else>
+          <raise_lua_event name="'X4Copilot.ChatReply'" param="event.param"/>
+          <!-- On hard ERROR, Named_Pipes already closed and discarded its state. -->
+          <do_if value="event.param == 'TIMEOUT'">
+            <signal_cue_instantly cue="md.Named_Pipes.Close" param="'x4_copilot_chat'"/>
+          </do_if>
+        </do_else>
+      </actions>
+    </cue>
+    <cue name="OnRead" instantiate="true">
+      <conditions>
+        <event_cue_signalled/>
+      </conditions>
+      <actions>
+        <do_if value="event.param == 'ERROR' or event.param == 'TIMEOUT'">
+          <debug_text text="'X4COPILOT CHAT READ: %1'.[event.param]" context="false" filter="scripts"/>
+        </do_if>
+        <do_else>
+          <debug_text text="'X4COPILOT CHAT READ: DATA'" context="false" filter="scripts"/>
+        </do_else>
+        <raise_lua_event name="'X4Copilot.ChatReply'" param="event.param"/>
+        <do_if value="event.param == 'TIMEOUT'">
+          <signal_cue_instantly cue="md.Named_Pipes.Close" param="'x4_copilot_chat'"/>
+        </do_if>
+      </actions>
+    </cue>
+  </cues>
+</mdscript>
