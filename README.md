@@ -8,6 +8,8 @@ X4 Ship AI Assistant — бортовой ИИ-помощник для X4: Found
 
 **[Скачать готовый архив последней версии](https://github.com/stogovdmitry-a11y/ship-ai-assistant/releases/latest)** — скачайте ZIP из раздела Assets, распакуйте и следуйте инструкции по установке ниже.
 
+![AI Assistant в игре — проверка состояния шахтёра](docs/images/ai-assistant-miner.png)
+
 ## Возможности кратко
 
 - Нативное окно **AI Assistant** в X4 с текстовыми и голосовыми вопросами, потоковыми ответами и интерактивными ссылками.

@@ -8,6 +8,8 @@ X4 Ship AI Assistant is an onboard AI companion for X4: Foundations. It connects
 
 **[Download the latest ready-to-install release](https://github.com/stogovdmitry-a11y/ship-ai-assistant/releases/latest)** — download the ZIP from Assets, extract it, and follow the installation instructions below.
 
+![AI Assistant in-game — checking a mining ship's status](docs/images/ai-assistant-miner.png)
+
 ## Features at a glance
 
 - Native **AI Assistant** window in X4 with text and voice questions, streaming responses and interactive links.
