@@ -1,4 +1,4 @@
 <?xml version="1.0" encoding="utf-8"?>
-<content id="x4_copilot_probe" name="X4 Ship AI Assistant" description="Shipboard AI assistant with game telemetry, text and voice chat" author="6AToH4uK" version="403" save="0" enabled="1">
+<content id="x4_copilot_probe" name="X4 Ship AI Assistant" description="Shipboard AI assistant with game telemetry, text and voice chat" author="SquareBunny" version="403" save="0" enabled="1">
   <dependency id="ws_2042901274" optional="false"/>
 </content>
