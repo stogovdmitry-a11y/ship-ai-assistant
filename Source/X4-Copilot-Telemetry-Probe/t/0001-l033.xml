@@ -1,0 +1,52 @@
+<?xml version='1.0' encoding='utf-8'?>
+<language id="33">
+  <page id="1012" title="Help Texts" descr="0" voice="no">
+    <t id="9564201">AI Assistant | Connexion du microphone...</t>
+    <t id="9564202">AI Assistant | Enregistrement vocal - maintenez la touche</t>
+    <t id="9564203">AI Assistant | Reconnaissance vocale...</t>
+    <t id="9564204">AI Assistant | Réflexion...</t>
+    <t id="9564205">AI Assistant | Préparation de la réponse vocale...</t>
+    <t id="9564206">AI Assistant | Je parle...</t>
+    <t id="9564207">AI Assistant | Échec de la demande vocale</t>
+  </page>
+  <page id="95642" title="AI Assistant" descr="0" voice="no">
+    <t id="1">Pose une question sur ta situation actuelle en jeu.</t>
+    <t id="2">Le mode Protected UI Mode est actif. Désactive-le dans les paramètres des extensions pour accéder au pont local Named Pipes.</t>
+    <t id="3">Attente de la réponse...</t>
+    <t id="4">Reconnaissance vocale et préparation de la réponse...</t>
+    <t id="5">Connexion du microphone...</t>
+    <t id="6">Microphone...</t>
+    <t id="7">Envoi...</t>
+    <t id="8">Enregistrement annulé.</t>
+    <t id="9">Informations sur le PNJ indisponibles.</t>
+    <t id="10">La dernière station connue du PNJ est indisponible.</t>
+    <t id="11">Itinéraire vers %s défini.</t>
+    <t id="12">Plusieurs PNJ de cette station portent ce nom.</t>
+    <t id="13">%s est introuvable sur cette station actuellement.</t>
+    <t id="14">Itinéraire vers la dernière station connue du PNJ défini. Clique de nouveau sur son nom à l'arrivée.</t>
+    <t id="15">Lien web invalide.</t>
+    <t id="16">Navigateur actuellement indisponible.</t>
+    <t id="17">Impossible d'ouvrir le lien web.</t>
+    <t id="18">Impossible de définir un itinéraire vers le PNJ.</t>
+    <t id="19">Impossible d'ouvrir le lien.</t>
+    <t id="20">Ce lien est indisponible. Pose à nouveau la question.</t>
+    <t id="21">Ouvrir dans le navigateur</t>
+    <t id="22">Guider vers le PNJ</t>
+    <t id="23">Afficher sur la carte</t>
+    <t id="24">Ouvrir dans l'encyclopédie</t>
+    <t id="25">Toi :</t>
+    <t id="26">Saisis ta question...</t>
+    <t id="27">Envoyer</t>
+    <t id="28">Voix - maintenir</t>
+    <t id="29">Masquer</t>
+    <t id="30">NumPad Enter - saisie et liens / NumPad + - voix / Ctrl + NumPad Enter - masquer</t>
+    <t id="31">Réponse interrompue :</t>
+    <t id="32">Impossible de reconstituer la réponse complète.</t>
+    <t id="33">Flux de réponse invalide.</t>
+    <t id="34">Question vocale</t>
+    <t id="35">Réponse du pont invalide.</t>
+    <t id="36">Microphone actif. Maintiens la touche en parlant, jusqu'à 30 secondes.</t>
+    <t id="37">Parle...</t>
+    <t id="38">Échec de connexion au pont : %s. Lance StartCopilot.bat et vérifie Named Pipes API.</t>
+  </page>
+</language>

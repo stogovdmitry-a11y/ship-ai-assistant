@@ -1,0 +1,52 @@
+<?xml version='1.0' encoding='utf-8'?>
+<language id="49">
+  <page id="1012" title="Help Texts" descr="0" voice="no">
+    <t id="9564201">AI Assistant | Mikrofon wird verbunden...</t>
+    <t id="9564202">AI Assistant | Sprachaufnahme - Taste halten</t>
+    <t id="9564203">AI Assistant | Spracherkennung...</t>
+    <t id="9564204">AI Assistant | Antwort wird überlegt...</t>
+    <t id="9564205">AI Assistant | Sprachausgabe wird vorbereitet...</t>
+    <t id="9564206">AI Assistant | Spreche...</t>
+    <t id="9564207">AI Assistant | Sprachanfrage fehlgeschlagen</t>
+  </page>
+  <page id="95642" title="AI Assistant" descr="0" voice="no">
+    <t id="1">Stelle eine Frage zu deiner aktuellen Spielsituation.</t>
+    <t id="2">Protected UI Mode ist aktiv. Deaktiviere ihn in den Erweiterungseinstellungen für die lokale Named-Pipes-Verbindung.</t>
+    <t id="3">Warte auf Antwort...</t>
+    <t id="4">Erkenne Sprache und bereite Antwort vor...</t>
+    <t id="5">Mikrofon wird verbunden...</t>
+    <t id="6">Mikrofon...</t>
+    <t id="7">Sende...</t>
+    <t id="8">Aufnahme abgebrochen.</t>
+    <t id="9">NPC-Daten sind nicht verfügbar.</t>
+    <t id="10">Die letzte bekannte Station des NPC ist nicht mehr verfügbar.</t>
+    <t id="11">Route zu %s gesetzt.</t>
+    <t id="12">Mehrere NPCs auf dieser Station haben diesen Namen.</t>
+    <t id="13">%s ist derzeit auf dieser Station nicht zu finden.</t>
+    <t id="14">Route zur letzten bekannten NPC-Station gesetzt. Klicke den Namen nach Ankunft erneut an.</t>
+    <t id="15">Ungültiger Weblink.</t>
+    <t id="16">Browser derzeit nicht verfügbar.</t>
+    <t id="17">Weblink konnte nicht geöffnet werden.</t>
+    <t id="18">Route zum NPC konnte nicht gesetzt werden.</t>
+    <t id="19">Link konnte nicht geöffnet werden.</t>
+    <t id="20">Dieser Link ist nicht mehr verfügbar. Frage erneut.</t>
+    <t id="21">Im Browser öffnen</t>
+    <t id="22">Route zum NPC setzen</t>
+    <t id="23">Auf Karte anzeigen</t>
+    <t id="24">In Enzyklopädie öffnen</t>
+    <t id="25">Du:</t>
+    <t id="26">Frage eingeben...</t>
+    <t id="27">Senden</t>
+    <t id="28">Sprache halten</t>
+    <t id="29">Ausblenden</t>
+    <t id="30">NumPad Enter - Eingabe und Links / NumPad + - Sprache / Ctrl + NumPad Enter - ausblenden</t>
+    <t id="31">Antwort unterbrochen:</t>
+    <t id="32">Vollständige Antwort konnte nicht zusammengesetzt werden.</t>
+    <t id="33">Ungültiger Antwortstream.</t>
+    <t id="34">Sprachfrage</t>
+    <t id="35">Ungültige Bridge-Antwort.</t>
+    <t id="36">Mikrofon aktiv. Halte die Taste beim Sprechen bis zu 30 Sekunden.</t>
+    <t id="37">Sprich...</t>
+    <t id="38">Verbindung zur Bridge fehlgeschlagen: %s. Starte StartCopilot.bat und prüfe Named Pipes API.</t>
+  </page>
+</language>

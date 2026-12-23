@@ -1,0 +1,52 @@
+<?xml version='1.0' encoding='utf-8'?>
+<language id="88">
+  <page id="1012" title="Help Texts" descr="0" voice="no">
+    <t id="9564201">AI Assistant | 正在連接麥克風...</t>
+    <t id="9564202">AI Assistant | 正在錄音 - 按住按鍵說話</t>
+    <t id="9564203">AI Assistant | 正在辨識語音...</t>
+    <t id="9564204">AI Assistant | 正在思考...</t>
+    <t id="9564205">AI Assistant | 正在準備語音回覆...</t>
+    <t id="9564206">AI Assistant | 正在說話...</t>
+    <t id="9564207">AI Assistant | 語音請求失敗</t>
+  </page>
+  <page id="95642" title="AI Assistant" descr="0" voice="no">
+    <t id="1">請就目前的遊戲情況提出問題。</t>
+    <t id="2">Protected UI Mode 已啟用。若要連接本機 Named Pipes 橋接程式，請在擴充功能設定中停用此模式。</t>
+    <t id="3">正在等待回覆...</t>
+    <t id="4">正在辨識語音並準備回覆...</t>
+    <t id="5">正在連接麥克風...</t>
+    <t id="6">麥克風...</t>
+    <t id="7">正在傳送...</t>
+    <t id="8">錄音已取消。</t>
+    <t id="9">NPC 資訊無法取得。</t>
+    <t id="10">NPC 最後已知的太空站已無法使用。</t>
+    <t id="11">已設定前往 %s 的導航。</t>
+    <t id="12">這座太空站有多名同名 NPC。</t>
+    <t id="13">目前在此太空站找不到 %s。</t>
+    <t id="14">已設定前往 NPC 最後已知太空站的導航。抵達後再次點擊其姓名。</t>
+    <t id="15">無效的網頁連結。</t>
+    <t id="16">瀏覽器目前無法使用。</t>
+    <t id="17">無法開啟網頁連結。</t>
+    <t id="18">無法設定前往 NPC 的導航。</t>
+    <t id="19">無法開啟連結。</t>
+    <t id="20">此連結已無法使用，請重新提問。</t>
+    <t id="21">在瀏覽器中開啟</t>
+    <t id="22">導航至 NPC</t>
+    <t id="23">在地圖上顯示</t>
+    <t id="24">在百科全書中開啟</t>
+    <t id="25">你：</t>
+    <t id="26">輸入問題...</t>
+    <t id="27">傳送</t>
+    <t id="28">語音 - 按住</t>
+    <t id="29">隱藏</t>
+    <t id="30">NumPad Enter - 輸入和連結 / NumPad + - 語音 / Ctrl + NumPad Enter - 隱藏</t>
+    <t id="31">回覆已中斷：</t>
+    <t id="32">無法組合完整回覆。</t>
+    <t id="33">無效的回覆資料流。</t>
+    <t id="34">語音問題</t>
+    <t id="35">無效的橋接回覆。</t>
+    <t id="36">麥克風已啟用。按住按鍵說話，最長 30 秒。</t>
+    <t id="37">請說話...</t>
+    <t id="38">橋接連線失敗：%s。執行 StartCopilot.bat 並檢查 Named Pipes API。</t>
+  </page>
+</language>

@@ -1,0 +1,52 @@
+<?xml version='1.0' encoding='utf-8'?>
+<language id="39">
+  <page id="1012" title="Help Texts" descr="0" voice="no">
+    <t id="9564201">AI Assistant | Connessione del microfono...</t>
+    <t id="9564202">AI Assistant | Registrazione vocale - tieni premuto</t>
+    <t id="9564203">AI Assistant | Riconoscimento vocale...</t>
+    <t id="9564204">AI Assistant | Sto pensando...</t>
+    <t id="9564205">AI Assistant | Preparazione risposta vocale...</t>
+    <t id="9564206">AI Assistant | Sto parlando...</t>
+    <t id="9564207">AI Assistant | Richiesta vocale non riuscita</t>
+  </page>
+  <page id="95642" title="AI Assistant" descr="0" voice="no">
+    <t id="1">Fai una domanda sulla tua situazione di gioco.</t>
+    <t id="2">Protected UI Mode è attivo. Disattivalo nelle impostazioni delle estensioni per collegarti al bridge locale Named Pipes.</t>
+    <t id="3">In attesa di risposta...</t>
+    <t id="4">Riconoscimento vocale e preparazione della risposta...</t>
+    <t id="5">Connessione del microfono...</t>
+    <t id="6">Microfono...</t>
+    <t id="7">Invio...</t>
+    <t id="8">Registrazione annullata.</t>
+    <t id="9">Informazioni sul PNG non disponibili.</t>
+    <t id="10">L'ultima stazione nota del PNG non è più disponibile.</t>
+    <t id="11">Rotta verso %s impostata.</t>
+    <t id="12">Più PNG su questa stazione hanno lo stesso nome.</t>
+    <t id="13">%s non è attualmente presente su questa stazione.</t>
+    <t id="14">Rotta verso l'ultima stazione nota del PNG impostata. Clicca nuovamente sul nome all'arrivo.</t>
+    <t id="15">Collegamento web non valido.</t>
+    <t id="16">Browser al momento non disponibile.</t>
+    <t id="17">Impossibile aprire il collegamento web.</t>
+    <t id="18">Impossibile impostare la rotta verso il PNG.</t>
+    <t id="19">Impossibile aprire il collegamento.</t>
+    <t id="20">Collegamento non più disponibile. Ripeti la domanda.</t>
+    <t id="21">Apri nel browser</t>
+    <t id="22">Imposta rotta verso il PNG</t>
+    <t id="23">Mostra sulla mappa</t>
+    <t id="24">Apri nell'enciclopedia</t>
+    <t id="25">Tu:</t>
+    <t id="26">Inserisci la domanda...</t>
+    <t id="27">Invia</t>
+    <t id="28">Voce - tieni</t>
+    <t id="29">Nascondi</t>
+    <t id="30">NumPad Enter - input e link / NumPad + - voce / Ctrl + NumPad Enter - nascondi</t>
+    <t id="31">Risposta interrotta:</t>
+    <t id="32">Impossibile ricostruire la risposta completa.</t>
+    <t id="33">Flusso di risposta non valido.</t>
+    <t id="34">Domanda vocale</t>
+    <t id="35">Risposta del bridge non valida.</t>
+    <t id="36">Microfono attivo. Tieni premuto il tasto mentre parli, fino a 30 secondi.</t>
+    <t id="37">Parla...</t>
+    <t id="38">Connessione al bridge non riuscita: %s. Avvia StartCopilot.bat e verifica Named Pipes API.</t>
+  </page>
+</language>

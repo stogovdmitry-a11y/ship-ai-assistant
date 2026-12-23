@@ -1,0 +1,52 @@
+<?xml version='1.0' encoding='utf-8'?>
+<language id="48">
+  <page id="1012" title="Help Texts" descr="0" voice="no">
+    <t id="9564201">AI Assistant | Łączenie z mikrofonem...</t>
+    <t id="9564202">AI Assistant | Nagrywanie głosu - przytrzymaj</t>
+    <t id="9564203">AI Assistant | Rozpoznawanie mowy...</t>
+    <t id="9564204">AI Assistant | Myślę...</t>
+    <t id="9564205">AI Assistant | Przygotowuję odpowiedź głosową...</t>
+    <t id="9564206">AI Assistant | Mówię...</t>
+    <t id="9564207">AI Assistant | Błąd zapytania głosowego</t>
+  </page>
+  <page id="95642" title="AI Assistant" descr="0" voice="no">
+    <t id="1">Zadaj pytanie dotyczące swojej aktualnej sytuacji w grze.</t>
+    <t id="2">Protected UI Mode jest włączony. Wyłącz go w ustawieniach rozszerzeń, aby połączyć się z lokalnym mostkiem Named Pipes.</t>
+    <t id="3">Czekam na odpowiedź...</t>
+    <t id="4">Rozpoznaję mowę i przygotowuję odpowiedź...</t>
+    <t id="5">Łączenie z mikrofonem...</t>
+    <t id="6">Mikrofon...</t>
+    <t id="7">Wysyłanie...</t>
+    <t id="8">Nagrywanie anulowane.</t>
+    <t id="9">Dane postaci NPC są niedostępne.</t>
+    <t id="10">Ostatnia znana stacja NPC jest niedostępna.</t>
+    <t id="11">Wyznaczono trasę do %s.</t>
+    <t id="12">Na tej stacji kilka NPC ma takie imię.</t>
+    <t id="13">%s nie znajduje się obecnie na tej stacji.</t>
+    <t id="14">Wyznaczono trasę do ostatniej znanej stacji NPC. Po przybyciu kliknij imię ponownie.</t>
+    <t id="15">Nieprawidłowy link WWW.</t>
+    <t id="16">Przeglądarka jest obecnie niedostępna.</t>
+    <t id="17">Nie udało się otworzyć linku WWW.</t>
+    <t id="18">Nie udało się wyznaczyć trasy do NPC.</t>
+    <t id="19">Nie udało się otworzyć linku.</t>
+    <t id="20">Ten link jest już niedostępny. Zadaj pytanie ponownie.</t>
+    <t id="21">Otwórz w przeglądarce</t>
+    <t id="22">Wyznacz trasę do NPC</t>
+    <t id="23">Pokaż na mapie</t>
+    <t id="24">Otwórz w encyklopedii</t>
+    <t id="25">Ty:</t>
+    <t id="26">Wpisz pytanie...</t>
+    <t id="27">Wyślij</t>
+    <t id="28">Głos - trzymaj</t>
+    <t id="29">Ukryj</t>
+    <t id="30">NumPad Enter - wpis i linki / NumPad + - głos / Ctrl + NumPad Enter - ukryj</t>
+    <t id="31">Odpowiedź przerwana:</t>
+    <t id="32">Nie udało się złożyć pełnej odpowiedzi.</t>
+    <t id="33">Nieprawidłowy strumień odpowiedzi.</t>
+    <t id="34">Pytanie głosowe</t>
+    <t id="35">Nieprawidłowa odpowiedź mostka.</t>
+    <t id="36">Mikrofon aktywny. Trzymaj klawisz podczas mówienia, do 30 sekund.</t>
+    <t id="37">Mów...</t>
+    <t id="38">Nie udało się połączyć z mostkiem: %s. Uruchom StartCopilot.bat i sprawdź Named Pipes API.</t>
+  </page>
+</language>

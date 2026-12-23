@@ -47,6 +47,44 @@
         <debug_text text="'X4COPILOT CHAT MODE: %1'.[event.param3]" context="false" filter="scripts"/>
       </actions>
     </cue>
+    <cue name="VoiceHUD" instantiate="true">
+      <conditions>
+        <event_ui_triggered screen="'X4CopilotChat'" control="'voice_hud'"/>
+      </conditions>
+      <actions>
+        <!-- Remove only our own help lines, leaving game hints intact. -->
+        <remove_help line="[9564201, 9564202, 9564203, 9564204, 9564205, 9564206, 9564207]"/>
+        <set_value name="$Line" exact="0"/>
+        <set_value name="$Color" exact="[156, 222, 255, 255]"/>
+        <do_if value="event.param3 == 'connecting'">
+          <set_value name="$Line" exact="9564201"/>
+        </do_if>
+        <do_elseif value="event.param3 == 'recording'">
+          <set_value name="$Line" exact="9564202"/>
+          <set_value name="$Color" exact="[100, 255, 150, 255]"/>
+        </do_elseif>
+        <do_elseif value="event.param3 == 'recognizing'">
+          <set_value name="$Line" exact="9564203"/>
+        </do_elseif>
+        <do_elseif value="event.param3 == 'waiting'">
+          <set_value name="$Line" exact="9564204"/>
+        </do_elseif>
+        <do_elseif value="event.param3 == 'preparing'">
+          <set_value name="$Line" exact="9564205"/>
+        </do_elseif>
+        <do_elseif value="event.param3 == 'playing'">
+          <set_value name="$Line" exact="9564206"/>
+          <set_value name="$Color" exact="[100, 255, 150, 255]"/>
+        </do_elseif>
+        <do_elseif value="event.param3 == 'error'">
+          <set_value name="$Line" exact="9564207"/>
+          <set_value name="$Color" exact="[255, 112, 112, 255]"/>
+        </do_elseif>
+        <do_if value="$Line != 0">
+          <show_help line="$Line" force="true" silent="true" log="false" position="19" color="$Color" duration="180s" allowpause="false" width="100"/>
+        </do_if>
+      </actions>
+    </cue>
     <cue name="Ask" instantiate="true">
       <conditions>
         <event_ui_triggered screen="'X4CopilotChat'" control="'ask'"/>

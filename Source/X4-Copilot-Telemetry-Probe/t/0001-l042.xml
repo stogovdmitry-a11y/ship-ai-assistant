@@ -1,0 +1,52 @@
+<?xml version='1.0' encoding='utf-8'?>
+<language id="42">
+  <page id="1012" title="Help Texts" descr="0" voice="no">
+    <t id="9564201">AI Assistant | Připojuji mikrofon...</t>
+    <t id="9564202">AI Assistant | Záznam hlasu - drž klávesu</t>
+    <t id="9564203">AI Assistant | Rozpoznávám řeč...</t>
+    <t id="9564204">AI Assistant | Přemýšlím...</t>
+    <t id="9564205">AI Assistant | Připravuji hlasovou odpověď...</t>
+    <t id="9564206">AI Assistant | Mluvím...</t>
+    <t id="9564207">AI Assistant | Hlasový dotaz selhal</t>
+  </page>
+  <page id="95642" title="AI Assistant" descr="0" voice="no">
+    <t id="1">Zeptej se na svou současnou situaci ve hře.</t>
+    <t id="2">Protected UI Mode je zapnutý. Pro spojení s místním mostem Named Pipes ho vypni v nastavení rozšíření.</t>
+    <t id="3">Čekám na odpověď...</t>
+    <t id="4">Rozpoznávám řeč a připravuji odpověď...</t>
+    <t id="5">Připojuji mikrofon...</t>
+    <t id="6">Mikrofon...</t>
+    <t id="7">Odesílám...</t>
+    <t id="8">Záznam zrušen.</t>
+    <t id="9">Informace o NPC nejsou dostupné.</t>
+    <t id="10">Poslední známá stanice NPC již není dostupná.</t>
+    <t id="11">Trasa k %s nastavena.</t>
+    <t id="12">Několik NPC na této stanici má toto jméno.</t>
+    <t id="13">%s se na této stanici nyní nenachází.</t>
+    <t id="14">Trasa k poslední známé stanici NPC nastavena. Po příletu znovu klikni na jméno.</t>
+    <t id="15">Neplatný webový odkaz.</t>
+    <t id="16">Prohlížeč je nyní nedostupný.</t>
+    <t id="17">Webový odkaz se nepodařilo otevřít.</t>
+    <t id="18">Trasu k NPC se nepodařilo nastavit.</t>
+    <t id="19">Odkaz se nepodařilo otevřít.</t>
+    <t id="20">Tento odkaz již není dostupný. Zeptej se znovu.</t>
+    <t id="21">Otevřít v prohlížeči</t>
+    <t id="22">Nastavit trasu k NPC</t>
+    <t id="23">Zobrazit na mapě</t>
+    <t id="24">Otevřít v encyklopedii</t>
+    <t id="25">Ty:</t>
+    <t id="26">Zadej otázku...</t>
+    <t id="27">Odeslat</t>
+    <t id="28">Hlas - držet</t>
+    <t id="29">Skrýt</t>
+    <t id="30">NumPad Enter - vstup a odkazy / NumPad + - hlas / Ctrl + NumPad Enter - skrýt</t>
+    <t id="31">Odpověď přerušena:</t>
+    <t id="32">Nepodařilo se sestavit úplnou odpověď.</t>
+    <t id="33">Neplatný proud odpovědi.</t>
+    <t id="34">Hlasový dotaz</t>
+    <t id="35">Neplatná odpověď mostu.</t>
+    <t id="36">Mikrofon je aktivní. Drž klávesu při mluvení až 30 sekund.</t>
+    <t id="37">Mluv...</t>
+    <t id="38">Spojení s mostem selhalo: %s. Spusť StartCopilot.bat a zkontroluj Named Pipes API.</t>
+  </page>
+</language>

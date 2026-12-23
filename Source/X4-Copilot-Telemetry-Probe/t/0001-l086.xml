@@ -1,0 +1,52 @@
+<?xml version='1.0' encoding='utf-8'?>
+<language id="86">
+  <page id="1012" title="Help Texts" descr="0" voice="no">
+    <t id="9564201">AI Assistant | 正在连接麦克风...</t>
+    <t id="9564202">AI Assistant | 正在录音 - 按住按键说话</t>
+    <t id="9564203">AI Assistant | 正在识别语音...</t>
+    <t id="9564204">AI Assistant | 正在思考...</t>
+    <t id="9564205">AI Assistant | 正在准备语音回复...</t>
+    <t id="9564206">AI Assistant | 正在说话...</t>
+    <t id="9564207">AI Assistant | 语音请求失败</t>
+  </page>
+  <page id="95642" title="AI Assistant" descr="0" voice="no">
+    <t id="1">请就当前游戏情况提出问题。</t>
+    <t id="2">Protected UI Mode 已启用。要连接本地 Named Pipes 桥接程序，请在扩展设置中关闭此模式。</t>
+    <t id="3">正在等待回复...</t>
+    <t id="4">正在识别语音并准备回复...</t>
+    <t id="5">正在连接麦克风...</t>
+    <t id="6">麦克风...</t>
+    <t id="7">正在发送...</t>
+    <t id="8">录音已取消。</t>
+    <t id="9">NPC 信息不可用。</t>
+    <t id="10">NPC 最后已知的空间站已不可用。</t>
+    <t id="11">已设置前往 %s 的导航。</t>
+    <t id="12">此空间站有多名同名 NPC。</t>
+    <t id="13">目前在此空间站找不到 %s。</t>
+    <t id="14">已设置前往 NPC 最后已知空间站的导航。抵达后再次点击其姓名。</t>
+    <t id="15">无效的网页链接。</t>
+    <t id="16">浏览器当前不可用。</t>
+    <t id="17">无法打开网页链接。</t>
+    <t id="18">无法设置前往 NPC 的导航。</t>
+    <t id="19">无法打开链接。</t>
+    <t id="20">此链接已不可用，请重新提问。</t>
+    <t id="21">在浏览器中打开</t>
+    <t id="22">导航至 NPC</t>
+    <t id="23">在地图上显示</t>
+    <t id="24">在百科全书中打开</t>
+    <t id="25">你：</t>
+    <t id="26">输入问题...</t>
+    <t id="27">发送</t>
+    <t id="28">语音 - 按住</t>
+    <t id="29">隐藏</t>
+    <t id="30">NumPad Enter - 输入和链接 / NumPad + - 语音 / Ctrl + NumPad Enter - 隐藏</t>
+    <t id="31">回复已中断：</t>
+    <t id="32">无法拼接完整回复。</t>
+    <t id="33">无效的回复数据流。</t>
+    <t id="34">语音问题</t>
+    <t id="35">无效的桥接回复。</t>
+    <t id="36">麦克风已启用。按住按键说话，最长 30 秒。</t>
+    <t id="37">请说话...</t>
+    <t id="38">桥接连接失败：%s。运行 StartCopilot.bat 并检查 Named Pipes API。</t>
+  </page>
+</language>

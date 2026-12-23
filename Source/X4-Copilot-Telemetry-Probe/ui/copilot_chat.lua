@@ -1,7 +1,14 @@
 -- Native Copilot panel, opened by the game's configured chat-window hotkey.
 -- No game-state mutations: questions go through a dedicated named pipe.
+-- X4 resolves this page using the current game interface language.
+local function tr(id, ...)
+    local text = ReadText(95642, id)
+    if select("#", ...) > 0 then return string.format(text, ...) end
+    return text
+end
+
 local menu = { name = "X4CopilotChat", shown = false, interactive = false }
-local state = { draft = "", question = "", answer = "Задай вопрос о своей игровой ситуации.", pending = nil, serial = 0, recording = false }
+local state = { draft = "", question = "", answer = tr(1), pending = nil, serial = 0, recording = false }
 local layer = 3
 -- The native widget rejects tables with more than 13 columns. Reserve one
 -- column of headroom for the scrollbar in long replies.
@@ -11,21 +18,21 @@ local redraw
 local cancelRecording
 local voicePressed, voiceReleased, finishVoiceOnUpdate
 
-local voiceStatuses = {
-    connecting = {text = "Подключаю микрофон...", color = {r = 156, g = 222, b = 255, a = 255}},
-    recording = {text = "Запись голоса (до 30 с)", color = {r = 100, g = 255, b = 150, a = 255}},
-    recognizing = {text = "Распознаю голос...", color = {r = 156, g = 222, b = 255, a = 255}},
-    waiting = {text = "Ожидаю ответ...", color = {r = 156, g = 222, b = 255, a = 255}},
-    preparing = {text = "Готовлю озвучку...", color = {r = 156, g = 222, b = 255, a = 255}},
-    playing = {text = "Говорю...", color = {r = 100, g = 255, b = 150, a = 255}},
-    error = {text = "Ошибка голосового запроса", color = {r = 255, g = 112, b = 112, a = 255}},
-}
+-- Use the game's HUD hint queue, which is independent of the chat view.
+local function syncVoiceHUD()
+    local status = not menu.shown and state.voiceStatus or "hidden"
+    local now = GetCurRealTime()
+    if menu.voiceHUDStatus == status and (status == "hidden" or now < menu.voiceHUDRefreshAt) then return end
+    menu.voiceHUDStatus = status
+    menu.voiceHUDRefreshAt = now + 60
+    AddUITriggeredEvent("X4CopilotChat", "voice_hud", status)
+end
 
 local function expireVoiceStatus()
     if not state.voiceStatusDeadline or GetCurRealTime() < state.voiceStatusDeadline then return end
     RemoveScript("onUpdate", expireVoiceStatus)
     state.voiceStatusDeadline, state.voiceStatus, state.voiceStatusId = nil, nil, nil
-    if not menu.shown then redraw() end
+    syncVoiceHUD()
 end
 
 local function setVoiceStatus(status, timeout)
@@ -38,7 +45,7 @@ local function setVoiceStatus(status, timeout)
         state.voiceStatusDeadline = GetCurRealTime() + timeout
         SetScript("onUpdate", expireVoiceStatus)
     end
-    if not menu.shown then redraw() end
+    syncVoiceHUD()
 end
 
 local function replyVoiceStatus(_, raw)
@@ -117,7 +124,7 @@ local function close()
         menu.inputBox = nil
         menu.voiceButton = nil
         if not state.voiceOnly and state.recording and not state.pending then cancelRecording() end
-        if state.voiceStatus then redraw() end
+        syncVoiceHUD()
     end
 end
 
@@ -162,7 +169,7 @@ end
 
 local function protectedUI(deferRedraw)
     if type(GetUISafeModeOption) == "function" and GetUISafeModeOption() then
-        state.answer = "Protected UI Mode включён. Для связи с локальным мостом Named Pipes требуется его отключение в настройках расширений."
+        state.answer = tr(2)
         state.links, state.linkError = nil, nil
         if deferRedraw then
             SetScript("onUpdate", redrawAfterButtonEvent)
@@ -180,7 +187,8 @@ local function request(kind, body, keepFrame)
     end
     state.serial = state.serial + 1
     state.pending = tostring(state.serial)
-    if kind == "V4" and state.voiceOnly then state.voiceStatusId = state.pending end
+    state.pendingKind = kind
+    if kind == "V4" then state.voiceStatusId = state.pending end
     state.parts = nil
     state.streaming = false
     if not state.voiceOnly then state.links, state.linkError = nil, nil end
@@ -192,7 +200,7 @@ local function send()
     if not menu.interactive or state.pending or state.recording or not state.draft:match("%S") or protectedUI() then return end
     state.question = state.draft
     state.draft = ""
-    state.answer = "Ожидаю ответ..."
+    state.answer = tr(3)
     releaseInput()
     request("Q4", hex(state.question))
 end
@@ -210,7 +218,7 @@ finishVoiceOnUpdate = function()
     resetVoiceGesture()
     state.recording = false
     if not state.voiceOnly then
-        state.answer = "Распознаю голос и готовлю ответ..."
+        state.answer = tr(4)
         releaseInput()
     end
     request("V4")
@@ -240,7 +248,7 @@ local function startVoice(source)
     end
     state.voiceOnly = not menu.shown
     state.voiceStatusId = nil
-    setVoiceStatus(state.voiceOnly and "connecting" or nil)
+    setVoiceStatus("connecting")
     state.voiceSource = source
     state.voiceHeld = true
     state.voiceStarting = true
@@ -248,9 +256,9 @@ local function startVoice(source)
     state.voiceCancelRequested = false
     if not state.voiceOnly then
         state.question = ""
-        state.answer = "Подключаю микрофон..."
+        state.answer = tr(5)
     end
-    updateVoiceButton("Микрофон...")
+    updateVoiceButton(tr(6))
     -- Keep the pressed widget alive until its release event.
     request("B", nil, source == "button")
 end
@@ -259,8 +267,8 @@ local function releaseVoice(source)
     if not state.voiceHeld or state.voiceSource ~= source then return end
     state.voiceHeld = false
     state.voiceReleaseRequested = true
-    if state.voiceOnly then setVoiceStatus("recognizing") end
-    updateVoiceButton("Отправляю...")
+    setVoiceStatus("recognizing")
+    updateVoiceButton(tr(7))
     finishVoice()
 end
 
@@ -271,7 +279,7 @@ cancelRecording = function()
     if state.pending then return end
     resetVoiceGesture()
     state.recording = false
-    if not state.voiceOnly then state.answer = "Запись отменена." end
+    if not state.voiceOnly then state.answer = tr(8) end
     request("C")
 end
 
@@ -341,13 +349,13 @@ end
 
 local function guideToNPC(link)
     local stationId, stationCode, npcName = link.check:match("^(.-)\n(.-)\n(.+)$")
-    if not stationId or not stationCode or not npcName then return false, "Данные о персонаже недоступны." end
+    if not stationId or not stationCode or not npcName then return false, tr(9) end
     local ffi = require("ffi")
     local C = ffi.C
     local station = ConvertStringTo64Bit(stationId)
     if not station or not IsValidComponent(station) or not C.IsComponentClass(station, "station")
         or not C.IsKnownToPlayer(station) or GetComponentData(station, "idcode") ~= stationCode then
-        return false, "Последняя известная станция NPC больше недоступна."
+        return false, tr(10)
     end
 
     local function matchingNPC(id)
@@ -364,7 +372,7 @@ local function guideToNPC(link)
     local npc = ConvertStringTo64Bit(link.id)
     if matchingNPC(npc) then
         setGuidance(npc)
-        return true, "Маршрут к " .. npcName .. " проложен."
+        return true, tr(11, npcName)
     end
 
     local player = C.GetPlayerID()
@@ -391,23 +399,23 @@ local function guideToNPC(link)
         if count == 1 then
             local _, id = next(found)
             setGuidance(id)
-            return true, "Маршрут к " .. npcName .. " проложен."
+            return true, tr(11, npcName)
         end
-        if count > 1 then return false, "На станции несколько NPC с таким именем." end
-        return false, "Сейчас " .. npcName .. " на этой станции не найден."
+        if count > 1 then return false, tr(12) end
+        return false, tr(13, npcName)
     end
 
     -- Historical observations can outlive a temporarily instantiated NPC.
     -- Guide the player to the last known station without claiming current stock.
     setGuidance(station)
-    return true, "Маршрут к последней известной станции NPC. На месте нажми его имя ещё раз."
+    return true, tr(14)
 end
 
 local function openWebLink(url)
     local authority = url:lower():match("^https?://([^/%?#]+)")
     if #url > 2048 or not authority or not authority:match("^[%w.%-]+:?%d*$")
         or url:find('[%c%s\\<>"]') then
-        return false, "Некорректная веб-ссылка."
+        return false, tr(15)
     end
     local ffi = require("ffi")
     ffi.cdef[[
@@ -415,7 +423,7 @@ local function openWebLink(url)
         void OpenWebBrowser(const char* url);
     ]]
     if not ffi.C.CanOpenWebBrowser() then
-        return false, "Открытие браузера сейчас недоступно."
+        return false, tr(16)
     end
     ffi.C.OpenWebBrowser(url)
     return true
@@ -432,14 +440,14 @@ local function openLink(link)
             if ok and opened then
                 if state.linkError then state.linkError = nil; redraw() end
             else
-                state.linkError = ok and message or "Не удалось открыть веб-ссылку."
+                state.linkError = ok and message or tr(17)
                 redraw()
             end
             return
         end
         if link.kind == "npc" then
             local ok, routed, message = pcall(guideToNPC, link)
-            state.linkError = ok and message or "Не удалось проложить маршрут к NPC."
+            state.linkError = ok and message or tr(18)
             if ok and routed and menu.interactive then passive() else redraw() end
             return
         end
@@ -471,12 +479,12 @@ local function openLink(link)
             if not opened then
                 if DebugError then DebugError("X4Copilot link opening failed: " .. tostring(failure)) end
                 menu.shown = true
-                state.linkError = "Не удалось открыть ссылку."
+                state.linkError = tr(19)
                 redraw()
             end
         else
             if not ok and DebugError then DebugError("X4Copilot link validation failed: " .. tostring(target)) end
-            state.linkError = "Эта ссылка больше недоступна. Задай вопрос ещё раз."
+            state.linkError = tr(20)
             redraw()
         end
     end
@@ -604,10 +612,10 @@ local function addAnswerLines(t, text, width, color, paddingTop, layout)
             local offset = segment.start == 0 and Helper.standardTextOffsetx or 0
             if segment.link and menu.interactive then
                 local selected = segment.link
-                local tooltip = selected.kind == "web" and "Открыть в браузере"
-                    or selected.kind == "npc" and "Проложить маршрут к NPC"
+                local tooltip = selected.kind == "web" and tr(21)
+                    or selected.kind == "npc" and tr(22)
                     or ((selected.kind == "station" or selected.kind == "sector" or selected.kind == "ownship")
-                    and "Показать на карте" or "Открыть в энциклопедии")
+                    and tr(23) or tr(24))
                 cell:createButton({height = Helper.standardTextHeight, mouseOverText = tooltip,
                     bgColor = transparent, borderColor = transparent}):setText(segment.text,
                     {halign = "left", x = offset, y = Helper.standardTextOffsety, font = Helper.standardFont, fontsize = Helper.standardFontSize, color = linkColor})
@@ -637,35 +645,9 @@ local function bottomTopRow(t)
     return first
 end
 
-local function redrawVoiceStatus()
-    local status = state.voiceStatus
-    if menu.voiceIndicatorStatus == status then return end
-    if menu.frames and menu.frames[layer] then Helper.clearFrame(menu, layer) end
-    menu.voiceIndicatorStatus = status
-    if not status then return end
-    local margin = math.max(20, Helper.scaleX(24))
-    local width = math.min(Helper.scaleX(300), math.floor(Helper.viewWidth / 2) - 2 * margin)
-    local height = Helper.scaleY(32)
-    local frame = Helper.createFrameHandle(menu, {
-        layer = layer, x = Helper.viewWidth - width - margin, y = Helper.scaleY(100),
-        width = width, height = height, standardButtons = {}, startAnimation = false,
-        playerControls = true, enableDefaultInteractions = false,
-        blurBackground = false, keepHUDVisible = true, keepCrosshairVisible = true,
-        viewHelperType = "Chat",
-    })
-    frame:setBackground("solid", {color = {r = 0, g = 0, b = 0, a = 160}, width = width, height = height})
-    local t = frame:addTable(1, {tabOrder = 0, x = 0, y = 0, width = width, borderEnabled = false,
-        reserveScrollBar = false, highlightMode = "off"})
-    local row = t:addRow(false, {borderBelow = false})
-    local feedback = voiceStatuses[status]
-    row[1]:createText("COPILOT | " .. feedback.text,
-        {fontsize = Helper.standardFontSize, halign = "center", color = feedback.color, minRowHeight = Helper.standardButtonHeight})
-    frame:display()
-end
-
 redraw = function()
-    if not menu.shown then redrawVoiceStatus(); return end
-    menu.voiceIndicatorStatus = nil
+    syncVoiceHUD()
+    if not menu.shown then return end
     -- Follow new answer lines only while the reader is at the bottom.
     -- Preserve their scroll position when they scroll back during streaming.
     local scrollRow
@@ -728,7 +710,7 @@ redraw = function()
     title[1]:setColSpan(columns):createText("AI Assistant",
         { fontsize = Helper.titleFontSize, height = 32 })
     if state.question ~= "" then
-        addMessageLines(transcript, "Ты: " .. state.question, textWidth, Color["text_normal"], 0)
+        addMessageLines(transcript, tr(25) .. " " .. state.question, textWidth, Color["text_normal"], 0)
     end
     addAnswerLines(transcript, state.answer, textWidth,
         { r = 156, g = 222, b = 255, a = Color["text_normal"].a },
@@ -742,7 +724,7 @@ redraw = function()
     })
     if menu.interactive then
         local input = controls:addRow(true, {})
-        input[1]:setColSpan(3):createEditBox({ height = Helper.standardButtonHeight, description = "Введи вопрос...", maxChars = 400, selectTextOnActivation = false, active = not state.pending and not state.recording }):setText(state.draft, {})
+        input[1]:setColSpan(3):createEditBox({ height = Helper.standardButtonHeight, description = tr(26), maxChars = 400, selectTextOnActivation = false, active = not state.pending and not state.recording }):setText(state.draft, {})
         menu.inputBox = input[1]
         input[1].handlers.onTextChanged = function(_, text)
             if menu.interactive and menu.inputBox == input[1] then state.draft = text or "" end
@@ -777,16 +759,14 @@ redraw = function()
             end
         end
         local actions = controls:addRow(true, {})
-        actions[1]:createButton({ height = Helper.standardButtonHeight, active = not state.pending and not state.recording }):setText("Отправить")
+        actions[1]:createButton({ height = Helper.standardButtonHeight, active = not state.pending and not state.recording }):setText(tr(27))
         actions[1].handlers.onClick = send
-        actions[2]:createButton({ height = Helper.standardButtonHeight, active = not state.pending and not state.recording }):setText("Голос (держать)")
+        actions[2]:createButton({ height = Helper.standardButtonHeight, active = not state.pending and not state.recording }):setText(tr(28))
         menu.voiceButton = actions[2]
-        actions[3]:createButton({ height = Helper.standardButtonHeight }):setText("Скрыть")
+        actions[3]:createButton({ height = Helper.standardButtonHeight }):setText(tr(29))
         actions[3].handlers.onClick = close
     else
-        local row = controls:addRow(false, {borderBelow = false})
-        row[1]:createText("NumPad Enter - ввод и ссылки | NumPad + - голос | Ctrl + NumPad Enter - скрыть",
-            {fontsize = Helper.standardFontSize, color = Color["text_normal"]})
+        addMessageLines(controls, tr(30), textWidth, Color["text_normal"], 0)
     end
 
     controls.properties.y = height - controls:getFullHeight()
@@ -832,23 +812,25 @@ local function open()
 end
 
 local function finishReply()
-    if state.voiceOnly and state.voiceStatusId and state.voiceStatus ~= "playing" then
+    if state.pendingKind == "V4" and state.voiceStatusId == state.pending and state.voiceStatus ~= "playing" then
         setVoiceStatus("preparing", 180)
     end
     resetVoiceGesture()
     state.voiceOnly = false
     state.recording = false
-    state.pending, state.parts, state.streaming = nil, nil, false
+    state.pending, state.pendingKind, state.parts, state.streaming = nil, nil, nil, false
     redraw()
 end
 
 local function replyError(message, append)
-    if state.voiceOnly then
-        if DebugError then DebugError("X4Copilot voice: " .. message) end
+    if state.pendingKind == "B" or state.pendingKind == "V4" or state.pendingKind == "C" then
         state.voiceStatusId = nil
         setVoiceStatus("error", 5)
+    end
+    if state.voiceOnly then
+        if DebugError then DebugError("X4Copilot voice: " .. message) end
     elseif append and state.streaming then
-        state.answer = state.answer .. "\n\n[Ответ прерван] " .. message
+        state.answer = state.answer .. "\n\n" .. tr(31) .. " " .. message
     else
         state.answer = message
     end
@@ -867,7 +849,7 @@ local function reply(_, raw)
         if seq == 1 and total >= 2 and total <= 16 then state.parts = { total = total, data = {} } end
         local chunks = state.parts
         if not chunks or chunks.total ~= total or seq ~= #chunks.data + 1 or seq > total then
-            replyError("Не удалось собрать полный ответ Copilot.")
+            replyError(tr(32))
             return
         end
         chunks.data[seq] = part
@@ -885,20 +867,19 @@ local function reply(_, raw)
         if sid ~= state.pending then return end
         local decoded = unhex(content)
         if not decoded then
-            replyError("Некорректный поток ответа Copilot.")
+            replyError(tr(33))
             return
         end
+        if state.voiceStatusId == sid then setVoiceStatus("waiting") end
         if not state.voiceOnly then
             if phase == "T" then
                 state.question = decoded
-                state.answer = "Ожидаю ответ..."
+                state.answer = tr(3)
             else
                 state.answer = decoded
                 state.streaming = true
             end
             redraw()
-        else
-            setVoiceStatus("waiting")
         end
         AddUITriggeredEvent("X4CopilotChat", "ask", "N|" .. sid .. "|")
         return
@@ -908,8 +889,8 @@ local function reply(_, raw)
         if lid ~= state.pending then return end
         if not state.voiceOnly then
             local answer, metadata = unhex(lanswer), unhex(lmetadata)
-            if lquestion ~= "" then state.question = unhex(lquestion) or "Голосовой вопрос" end
-            state.answer = answer or "Некорректный ответ моста."
+            if lquestion ~= "" then state.question = unhex(lquestion) or tr(34) end
+            state.answer = answer or tr(35)
             state.links = answer and metadata and decodeLinks(answer, metadata) or nil
         end
         finishReply()
@@ -919,8 +900,8 @@ local function reply(_, raw)
     if vid then
         if vid ~= state.pending then return end
         if not state.voiceOnly then
-            state.question = unhex(question) or "Голосовой вопрос"
-            state.answer = unhex(answer) or "Некорректный ответ моста."
+            state.question = unhex(question) or tr(34)
+            state.answer = unhex(answer) or tr(35)
         end
         finishReply()
         return
@@ -928,7 +909,7 @@ local function reply(_, raw)
     local ack, aid = raw:match("^([RC])|(%d+)|$")
     if ack then
         if aid ~= state.pending then return end
-        state.pending = nil
+        state.pending, state.pendingKind = nil, nil
         state.recording = ack == "R"
         if state.recording then
             state.voiceStarting = false
@@ -936,11 +917,12 @@ local function reply(_, raw)
             if state.voiceReleaseRequested then
                 finishVoice()
             elseif state.voiceHeld and not state.voiceOnly then
-                state.answer = "Микрофон включён. Говори, удерживая кнопку (до 30 секунд)."
+                setVoiceStatus("recording")
+                state.answer = tr(36)
                 if state.voiceSource == "hotkey" then
                     redraw()
                 else
-                    updateVoiceButton("Говори...")
+                    updateVoiceButton(tr(37))
                 end
             elseif state.voiceHeld then
                 setVoiceStatus("recording")
@@ -949,11 +931,10 @@ local function reply(_, raw)
             end
             return
         else
+            state.voiceStatusId = nil
+            setVoiceStatus(nil)
             if not state.voiceOnly then
-                state.answer = "Запись отменена."
-            else
-                state.voiceStatusId = nil
-                setVoiceStatus(nil)
+                state.answer = tr(8)
             end
             finishReply()
         end
@@ -962,11 +943,11 @@ local function reply(_, raw)
     local kind, id, body = raw:match("^([AE])|(%d+)|([0-9a-fA-F]*)$")
     if kind then
         if id ~= state.pending then return end
-        local message = unhex(body) or "Некорректный ответ моста."
+        local message = unhex(body) or tr(35)
         if kind == "E" then replyError(message, true); return end
         if not state.voiceOnly then state.answer = message end
     else
-        local message = "Соединение с мостом не удалось (" .. raw .. "). Запусти StartCopilot.bat и проверь Named Pipes API."
+        local message = tr(38, raw)
         replyError(message, true)
         return
     end
@@ -995,6 +976,7 @@ local function pollShortcut()
     local now = GetCurRealTime()
     if now < nextShortcutPoll then return end
     nextShortcutPoll = now + 0.05
+    syncVoiceHUD()
     if not shortcutPipes then
         local ok, pipes = pcall(require, "extensions.sn_mod_support_apis.ui.named_pipes.Pipes")
         if not ok or type(pipes) ~= "table" or type(pipes.Read_Pipe) ~= "function" then
@@ -1069,6 +1051,7 @@ local function install()
         SetScript("onHotkey", copilotHotkey)
     end
     installed = true
+    syncVoiceHUD()
     local protected = type(GetUISafeModeOption) == "function" and tostring(GetUISafeModeOption()) or "unknown"
     AddUITriggeredEvent("X4CopilotChat", "ready", "native-chat-passive; protected=" .. protected)
     if protected ~= "true" then SetScript("onUpdate", pollShortcut) end

@@ -1,0 +1,52 @@
+<?xml version='1.0' encoding='utf-8'?>
+<language id="55">
+  <page id="1012" title="Help Texts" descr="0" voice="no">
+    <t id="9564201">AI Assistant | Conectando microfone...</t>
+    <t id="9564202">AI Assistant | Gravando voz - mantenha pressionado</t>
+    <t id="9564203">AI Assistant | Reconhecendo fala...</t>
+    <t id="9564204">AI Assistant | Pensando...</t>
+    <t id="9564205">AI Assistant | Preparando resposta de voz...</t>
+    <t id="9564206">AI Assistant | Falando...</t>
+    <t id="9564207">AI Assistant | Falha na solicitação de voz</t>
+  </page>
+  <page id="95642" title="AI Assistant" descr="0" voice="no">
+    <t id="1">Faça uma pergunta sobre sua situação atual no jogo.</t>
+    <t id="2">O Protected UI Mode está ativado. Desative-o nas configurações de extensões para acessar a ponte local Named Pipes.</t>
+    <t id="3">Aguardando resposta...</t>
+    <t id="4">Reconhecendo fala e preparando resposta...</t>
+    <t id="5">Conectando microfone...</t>
+    <t id="6">Microfone...</t>
+    <t id="7">Enviando...</t>
+    <t id="8">Gravação cancelada.</t>
+    <t id="9">Informações do NPC indisponíveis.</t>
+    <t id="10">A última estação conhecida do NPC não está mais disponível.</t>
+    <t id="11">Rota até %s definida.</t>
+    <t id="12">Vários NPCs nesta estação têm esse nome.</t>
+    <t id="13">%s não foi encontrado nesta estação no momento.</t>
+    <t id="14">Rota à última estação conhecida do NPC definida. Clique no nome novamente ao chegar.</t>
+    <t id="15">Link da web inválido.</t>
+    <t id="16">Navegador indisponível no momento.</t>
+    <t id="17">Não foi possível abrir o link da web.</t>
+    <t id="18">Não foi possível traçar a rota ao NPC.</t>
+    <t id="19">Não foi possível abrir o link.</t>
+    <t id="20">O link não está mais disponível. Pergunte novamente.</t>
+    <t id="21">Abrir no navegador</t>
+    <t id="22">Traçar rota até o NPC</t>
+    <t id="23">Mostrar no mapa</t>
+    <t id="24">Abrir na enciclopédia</t>
+    <t id="25">Você:</t>
+    <t id="26">Digite sua pergunta...</t>
+    <t id="27">Enviar</t>
+    <t id="28">Voz - segurar</t>
+    <t id="29">Ocultar</t>
+    <t id="30">NumPad Enter - entrada e links / NumPad + - voz / Ctrl + NumPad Enter - ocultar</t>
+    <t id="31">Resposta interrompida:</t>
+    <t id="32">Não foi possível montar a resposta completa.</t>
+    <t id="33">Fluxo de resposta inválido.</t>
+    <t id="34">Pergunta por voz</t>
+    <t id="35">Resposta inválida da ponte.</t>
+    <t id="36">Microfone ativo. Mantenha a tecla pressionada enquanto fala, por até 30 segundos.</t>
+    <t id="37">Fale...</t>
+    <t id="38">Falha na conexão com a ponte: %s. Execute StartCopilot.bat e verifique Named Pipes API.</t>
+  </page>
+</language>

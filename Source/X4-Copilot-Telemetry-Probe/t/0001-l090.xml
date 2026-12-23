@@ -1,0 +1,52 @@
+<?xml version='1.0' encoding='utf-8'?>
+<language id="90">
+  <page id="1012" title="Help Texts" descr="0" voice="no">
+    <t id="9564201">AI Assistant | Mikrofon bağlanıyor...</t>
+    <t id="9564202">AI Assistant | Ses kaydı - tuşu basılı tut</t>
+    <t id="9564203">AI Assistant | Konuşma tanınıyor...</t>
+    <t id="9564204">AI Assistant | Düşünüyorum...</t>
+    <t id="9564205">AI Assistant | Sesli yanıt hazırlanıyor...</t>
+    <t id="9564206">AI Assistant | Konuşuyorum...</t>
+    <t id="9564207">AI Assistant | Sesli istek başarısız</t>
+  </page>
+  <page id="95642" title="AI Assistant" descr="0" voice="no">
+    <t id="1">Mevcut oyun durumun hakkında bir soru sor.</t>
+    <t id="2">Protected UI Mode etkin. Yerel Named Pipes köprüsüne bağlanmak için eklenti ayarlarından devre dışı bırak.</t>
+    <t id="3">Yanıt bekleniyor...</t>
+    <t id="4">Konuşma tanınıyor ve yanıt hazırlanıyor...</t>
+    <t id="5">Mikrofon bağlanıyor...</t>
+    <t id="6">Mikrofon...</t>
+    <t id="7">Gönderiliyor...</t>
+    <t id="8">Kayıt iptal edildi.</t>
+    <t id="9">NPC bilgileri kullanılamıyor.</t>
+    <t id="10">NPC'nin bilinen son istasyonu artık kullanılamıyor.</t>
+    <t id="11">%s için rota belirlendi.</t>
+    <t id="12">Bu istasyonda aynı isimli birden çok NPC var.</t>
+    <t id="13">%s şu anda bu istasyonda bulunamadı.</t>
+    <t id="14">NPC'nin bilinen son istasyonuna rota belirlendi. Varınca ismine tekrar tıkla.</t>
+    <t id="15">Geçersiz web bağlantısı.</t>
+    <t id="16">Tarayıcı şu anda kullanılamıyor.</t>
+    <t id="17">Web bağlantısı açılamadı.</t>
+    <t id="18">NPC için rota belirlenemedi.</t>
+    <t id="19">Bağlantı açılamadı.</t>
+    <t id="20">Bu bağlantı artık kullanılamıyor. Tekrar sor.</t>
+    <t id="21">Tarayıcıda aç</t>
+    <t id="22">NPC için rota belirle</t>
+    <t id="23">Haritada göster</t>
+    <t id="24">Ansiklopedide aç</t>
+    <t id="25">Sen:</t>
+    <t id="26">Sorunu yaz...</t>
+    <t id="27">Gönder</t>
+    <t id="28">Ses - basılı tut</t>
+    <t id="29">Gizle</t>
+    <t id="30">NumPad Enter - giriş ve bağlantılar / NumPad + - ses / Ctrl + NumPad Enter - gizle</t>
+    <t id="31">Yanıt kesildi:</t>
+    <t id="32">Tam yanıt birleştirilemedi.</t>
+    <t id="33">Geçersiz yanıt akışı.</t>
+    <t id="34">Sesli soru</t>
+    <t id="35">Geçersiz köprü yanıtı.</t>
+    <t id="36">Mikrofon etkin. Konuşurken tuşu en fazla 30 saniye basılı tut.</t>
+    <t id="37">Konuş...</t>
+    <t id="38">Köprü bağlantısı başarısız: %s. StartCopilot.bat dosyasını çalıştır ve Named Pipes API'yi kontrol et.</t>
+  </page>
+</language>

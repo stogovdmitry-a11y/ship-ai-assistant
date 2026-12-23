@@ -23,7 +23,7 @@ X4 Ship AI Assistant is an onboard AI companion for X4: Foundations. It connects
 
 The assistant reads game data and suggests actions. Ship orders, purchases and decisions remain under the player's control.
 
-**Language support:** The current game interface, settings menu, default AI instructions, built-in slash commands and local speech models are designed for Russian. This English guide includes the original Russian commands and sample questions with translations. An English interface and English voice recognition are not currently provided as configurable modes.
+**Language support:** The in-game chat controls, prompts and voice status indicators follow the game interface language across 16 supported X4 languages. The settings menu, default AI instructions, built-in slash commands and local speech models are still designed for Russian. This guide includes the Russian commands and sample questions with translations.
 
 ## 1. Requirements
 
@@ -128,7 +128,7 @@ In the X4 control settings, assign **NumPad Enter** to **Controls → General Co
 | Hide the window completely | Ctrl + NumPad Enter or the Hide button (Скрыть) |
 | Open the window using the fallback game chat command | /copilot |
 
-Responses appear progressively. A voice question is transcribed, answered and spoken. Text questions receive text responses. When the window is hidden, a voice question can receive a voice-only response. The game interface shows microphone and playback status. Some X4 menus, including the map, may intercept hotkeys.
+Responses appear progressively. A voice question is transcribed, answered and spoken. Text questions receive text responses. When the window is hidden, a voice question can receive a voice-only response. With the chat hidden, the HUD shows microphone, speech recognition, answer processing, speech preparation and playback status. Some X4 menus, including the map, may intercept hotkeys.
 
 ## 5. Detailed functionality
 

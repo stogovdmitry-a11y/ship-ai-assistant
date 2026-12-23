@@ -1,0 +1,52 @@
+<?xml version='1.0' encoding='utf-8'?>
+<language id="44">
+  <page id="1012" title="Help Texts" descr="0" voice="no">
+    <t id="9564201">AI Assistant | Connecting microphone...</t>
+    <t id="9564202">AI Assistant | Recording voice - hold to speak</t>
+    <t id="9564203">AI Assistant | Recognizing speech...</t>
+    <t id="9564204">AI Assistant | Thinking...</t>
+    <t id="9564205">AI Assistant | Preparing voice reply...</t>
+    <t id="9564206">AI Assistant | Speaking...</t>
+    <t id="9564207">AI Assistant | Voice request failed</t>
+  </page>
+  <page id="95642" title="AI Assistant" descr="0" voice="no">
+    <t id="1">Ask a question about your current game situation.</t>
+    <t id="2">Protected UI Mode is enabled. Disable it in extension settings to connect to the local Named Pipes bridge.</t>
+    <t id="3">Waiting for reply...</t>
+    <t id="4">Recognizing speech and preparing a reply...</t>
+    <t id="5">Connecting microphone...</t>
+    <t id="6">Microphone...</t>
+    <t id="7">Sending...</t>
+    <t id="8">Recording canceled.</t>
+    <t id="9">NPC information is unavailable.</t>
+    <t id="10">The last known NPC station is no longer available.</t>
+    <t id="11">Guidance to %s is set.</t>
+    <t id="12">Several NPCs on this station have that name.</t>
+    <t id="13">%s is currently not found on this station.</t>
+    <t id="14">Guidance to the last known NPC station is set. Click the name again when you arrive.</t>
+    <t id="15">Invalid web link.</t>
+    <t id="16">The browser is currently unavailable.</t>
+    <t id="17">Could not open the web link.</t>
+    <t id="18">Could not set guidance to the NPC.</t>
+    <t id="19">Could not open the link.</t>
+    <t id="20">This link is no longer available. Ask again.</t>
+    <t id="21">Open in browser</t>
+    <t id="22">Set guidance to NPC</t>
+    <t id="23">Show on map</t>
+    <t id="24">Open in encyclopedia</t>
+    <t id="25">You:</t>
+    <t id="26">Enter your question...</t>
+    <t id="27">Send</t>
+    <t id="28">Voice - hold</t>
+    <t id="29">Hide</t>
+    <t id="30">NumPad Enter - input and links / NumPad + - voice / Ctrl + NumPad Enter - hide</t>
+    <t id="31">Reply interrupted:</t>
+    <t id="32">Could not assemble the complete reply.</t>
+    <t id="33">Invalid response stream.</t>
+    <t id="34">Voice question</t>
+    <t id="35">Invalid bridge reply.</t>
+    <t id="36">Microphone active. Hold the button while speaking, up to 30 seconds.</t>
+    <t id="37">Speak...</t>
+    <t id="38">Bridge connection failed: %s. Run StartCopilot.bat and check Named Pipes API.</t>
+  </page>
+</language>

@@ -1,0 +1,52 @@
+<?xml version='1.0' encoding='utf-8'?>
+<language id="34">
+  <page id="1012" title="Help Texts" descr="0" voice="no">
+    <t id="9564201">AI Assistant | Conectando micrófono...</t>
+    <t id="9564202">AI Assistant | Grabando voz - mantén pulsado</t>
+    <t id="9564203">AI Assistant | Reconociendo voz...</t>
+    <t id="9564204">AI Assistant | Pensando...</t>
+    <t id="9564205">AI Assistant | Preparando respuesta de voz...</t>
+    <t id="9564206">AI Assistant | Hablando...</t>
+    <t id="9564207">AI Assistant | Error en la solicitud de voz</t>
+  </page>
+  <page id="95642" title="AI Assistant" descr="0" voice="no">
+    <t id="1">Haz una pregunta sobre tu situación actual en el juego.</t>
+    <t id="2">Protected UI Mode está activado. Desactívalo en los ajustes de extensiones para conectar con el puente local Named Pipes.</t>
+    <t id="3">Esperando respuesta...</t>
+    <t id="4">Reconociendo voz y preparando respuesta...</t>
+    <t id="5">Conectando micrófono...</t>
+    <t id="6">Micrófono...</t>
+    <t id="7">Enviando...</t>
+    <t id="8">Grabación cancelada.</t>
+    <t id="9">No hay información del PNJ.</t>
+    <t id="10">La última estación conocida del PNJ ya no está disponible.</t>
+    <t id="11">Ruta a %s establecida.</t>
+    <t id="12">Varios PNJ de esta estación tienen ese nombre.</t>
+    <t id="13">No se encuentra a %s en esta estación actualmente.</t>
+    <t id="14">Ruta a la última estación conocida del PNJ establecida. Pulsa su nombre otra vez al llegar.</t>
+    <t id="15">Enlace web no válido.</t>
+    <t id="16">Navegador no disponible actualmente.</t>
+    <t id="17">No se pudo abrir el enlace web.</t>
+    <t id="18">No se pudo establecer una ruta al PNJ.</t>
+    <t id="19">No se pudo abrir el enlace.</t>
+    <t id="20">Este enlace ya no está disponible. Pregunta de nuevo.</t>
+    <t id="21">Abrir en el navegador</t>
+    <t id="22">Trazar ruta al PNJ</t>
+    <t id="23">Mostrar en el mapa</t>
+    <t id="24">Abrir en la enciclopedia</t>
+    <t id="25">Tú:</t>
+    <t id="26">Escribe tu pregunta...</t>
+    <t id="27">Enviar</t>
+    <t id="28">Voz - mantener</t>
+    <t id="29">Ocultar</t>
+    <t id="30">NumPad Enter - entrada y enlaces / NumPad + - voz / Ctrl + NumPad Enter - ocultar</t>
+    <t id="31">Respuesta interrumpida:</t>
+    <t id="32">No se pudo reconstruir la respuesta completa.</t>
+    <t id="33">Flujo de respuesta no válido.</t>
+    <t id="34">Pregunta de voz</t>
+    <t id="35">Respuesta del puente no válida.</t>
+    <t id="36">Micrófono activo. Mantén pulsada la tecla mientras hablas, hasta 30 segundos.</t>
+    <t id="37">Habla...</t>
+    <t id="38">Error de conexión con el puente: %s. Ejecuta StartCopilot.bat y comprueba Named Pipes API.</t>
+  </page>
+</language>
