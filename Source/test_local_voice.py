@@ -74,8 +74,16 @@ class LocalVoiceTests(unittest.TestCase):
         voice = VoiceSession("not-a-real-key", VoiceSettings())
         voice.recorder = Mock()
         voice.recorder.finish.return_value = b"wav"
+
+        def transcribe_local(audio, *, language_callback):
+            language_callback("ru")
+            return "Локальный вопрос"
+
+        local.side_effect = transcribe_local
         self.assertEqual(voice.finish(), "Локальный вопрос")
-        local.assert_called_once_with(b"wav")
+        self.assertEqual(local.call_args.args, (b"wav",))
+        self.assertTrue(callable(local.call_args.kwargs["language_callback"]))
+        self.assertEqual(voice.question_language, "ru")
         cloud.assert_not_called()
 
     @patch("copilot_voice.local_recognize", side_effect=RuntimeError("local failure"))
@@ -120,9 +128,12 @@ class LocalVoiceTests(unittest.TestCase):
                     self.assertEqual(w.getframerate(), 16000)
                 Path(args[args.index("-of") + 1] + ".txt").write_text("Тестовый вопрос", encoding="utf-8")
                 self.assertIn("-ng", args)
-                return Mock(returncode=0)
+                self.assertEqual(args[args.index("-l") + 1], "auto")
+                return Mock(returncode=0, stderr=b"whisper_full_with_state: auto-detected language: ru (p = 0.99)")
             with patch("local_voice.whisper_exe", return_value=exe), patch("local_voice.WHISPER_MODEL", model), patch("local_voice.subprocess.run", side_effect=fake_run):
-                self.assertEqual(recognize(wav_bytes(b"\x00\x00" * 16000, 16000)), "Тестовый вопрос")
+                detected = []
+                self.assertEqual(recognize(wav_bytes(b"\x00\x00" * 16000, 16000), language_callback=detected.append), "Тестовый вопрос")
+                self.assertEqual(detected, ["ru"])
             self.assertFalse(paths[0].exists())
             self.assertFalse(paths[0].parent.exists())
 

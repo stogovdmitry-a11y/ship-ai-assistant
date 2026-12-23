@@ -168,7 +168,7 @@ def is_simple_stock_lookup(question):
         r"в секторе|в системе|на станции|здесь|поблизости|\bвсе\b|\bвсех\b|подроб|объясни|\d+\s*(?:шт|штук|единиц)", query)
 
 
-def compact_stock_answer(context, question):
+def compact_stock_answer(context, question, *, language="ru"):
     """Format confirmed stock of one unambiguously named inventory item."""
     inventory = search_inventory(context, question)
     matches = [(match_score(item, question, False), item) for item in inventory["matches"]]
@@ -184,18 +184,19 @@ def compact_stock_answer(context, question):
         return None
 
     groups = {"current_observation": {}, "last_seen": {}}
+    units = "units" if language == "en" else "шт."
     for stock in stocks[:4]:
         station = stock["station"]
         if stock.get("station_code"):
             station += f" ({stock['station_code']})"
         group = groups["current_observation" if stock["status"] == "current_observation" else "last_seen"]
-        group.setdefault((stock["sector"], station), []).append(f"- {stock['trader']} - {stock['amount']} шт.")
+        group.setdefault((stock["sector"], station), []).append(f"- {stock['trader']} - {stock['amount']} {units}")
     lines = []
     for status, stations in groups.items():
         if stations and status == "last_seen":
             if lines:
                 lines.append("")
-            lines.append("Последнее наблюдение:")
+            lines.append("Last observation:" if language == "en" else "Последнее наблюдение:")
         for (sector, station), traders in stations.items():
             lines.append(f"{sector} - {station}")
             lines.extend(traders)

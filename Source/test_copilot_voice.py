@@ -45,13 +45,16 @@ class VoiceTests(unittest.TestCase):
         response = Mock()
         response.__enter__ = Mock(return_value=response)
         response.__exit__ = Mock(return_value=False)
-        response.read.return_value = b'{"text":"hello"}'
+        response.read.return_value = b'{"text":"hello","languages":[{"code":"en"}]}'
         urlopen.return_value = response
         audio = wav_bytes(b"\x00\x00" * 16000, 16000)
-        self.assertEqual(transcribe("not-a-real-key", audio), "hello")
+        languages = []
+        self.assertEqual(transcribe("not-a-real-key", audio, language_callback=languages.append), "hello")
+        self.assertEqual(languages, ["en"])
         req = urlopen.call_args.args[0]
         self.assertIn(STT_MODEL.encode(), req.data)
         self.assertIn(audio, req.data)
+        self.assertNotIn(b'languages[]', req.data)
         self.assertIn("multipart/form-data", req.get_header("Content-type"))
 
     def test_realtime_voice_reads_answer_only(self):
@@ -98,6 +101,51 @@ class VoiceTests(unittest.TestCase):
         voice.local_voice.synthesize.side_effect = RuntimeError("synthesis failed")
         voice.speak("Ответ", status_callback=status)
         status.assert_called_once_with("error")
+
+    @patch("copilot_voice.local_recognize")
+    @patch("copilot_voice.synthesize_windows")
+    @patch("copilot_voice.synthesize")
+    @patch("copilot_voice.threading.Thread")
+    @patch("winsound.PlaySound")
+    def test_english_speech_uses_local_windows_voice(self, play, thread, cloud, windows_speech, local):
+        thread.side_effect = lambda **kwargs: Mock(start=kwargs["target"])
+        voice = VoiceSession("not-a-real-key", VoiceSettings())
+        voice.recorder = Mock()
+        voice.recorder.finish.return_value = b"wav"
+        voice.local_voice = Mock()
+        voice.local_voice.synthesize.return_value = wav_bytes(b"\x00\x20" * 2400, 24000)
+        windows_speech.return_value = wav_bytes(b"\x00\x20" * 2400, 24000)
+
+        def recognize_english(audio, *, language_callback):
+            language_callback("en")
+            return "What is the status of my ship?"
+
+        local.side_effect = recognize_english
+        self.assertEqual(voice.finish(), "What is the status of my ship?")
+        voice.speak("Ready.")
+        self.assertEqual(windows_speech.call_args.args[:4], ("Ready.", "en", "eugene", "medium"))
+        voice.local_voice.synthesize.assert_not_called()
+        cloud.assert_not_called()
+        # An unrelated background alert keeps its existing Russian voice.
+        voice.speak("Трюм заполнен.", local_only=True)
+        voice.local_voice.synthesize.assert_called_once()
+        cloud.assert_not_called()
+        # A missing local voice reports an error instead of using paid speech.
+        windows_speech.side_effect = RuntimeError("No installed voice")
+        feedback = Mock()
+        voice.speak("Ready.", status_callback=feedback)
+        feedback.assert_called_once_with("error")
+        cloud.assert_not_called()
+
+        def recognize_russian(audio, *, language_callback):
+            language_callback("ru")
+            return "Где мой корабль?"
+
+        local.side_effect = recognize_russian
+        self.assertEqual(voice.finish(), "Где мой корабль?")
+        voice.speak("Готово.")
+        self.assertEqual(voice.local_voice.synthesize.call_args.args[0], "Готово.")
+        cloud.assert_not_called()
 
     @patch("copilot_bridge.VoiceSession")
     def test_voice_stream_sends_status_for_its_request_id(self, voice_cls):

@@ -17,13 +17,13 @@ X4 Ship AI Assistant is an onboard AI companion for X4: Foundations. It connects
 - Assistance with trading, mining, ship selection, item searches, crafting recipes and planning.
 - Natural-language background tasks for full cargo holds, damaged ships, station inventory, completed exploration, failed trades and timers.
 - Local long-term campaign memory and persistent background tasks.
-- Free, local Whisper speech recognition and Silero text-to-speech. Optional cloud voice modes are available.
+- Free, local multilingual Whisper speech recognition, Russian Silero text-to-speech and installed Windows speech voices for other languages. Optional cloud voice modes are available.
 - X4 voice filters, including the default Betty voice effect, faction voices, station announcements and radio communication effects.
 - A single settings menu for OpenAI models, voices and filters.
 
 The assistant reads game data and suggests actions. Ship orders, purchases and decisions remain under the player's control.
 
-**Language support:** The in-game chat controls, prompts and voice status indicators follow the game interface language across 16 supported X4 languages. The settings menu, default AI instructions, built-in slash commands and local speech models are still designed for Russian. This guide includes the Russian commands and sample questions with translations.
+**Language support:** The in-game chat controls, prompts and voice status indicators follow the game interface language across 16 supported X4 languages. AI replies follow the language of the latest question, including voice questions. The settings menu and built-in slash commands are still Russian; this guide includes those commands with translations.
 
 ## 1. Requirements
 
@@ -132,7 +132,7 @@ Responses appear progressively. A voice question is transcribed, answered and sp
 
 ## 5. Detailed functionality
 
-The sample prompts below include Russian wording that works with the assistant's current language configuration.
+The sample prompts below provide examples in Russian and English. Ask in your preferred language.
 
 ### 5.1. Captain's assistant and missions
 
@@ -264,7 +264,7 @@ Memory updates occur only after a completed response. The model receives a limit
 
 ### 5.10. Voice and speech recognition modes
 
-By default, Whisper recognises Russian speech locally, while Silero generates speech on the CPU. Pronunciation rules handle numbers and English names. Names in text responses retain their original spelling. Recording is activated by holding the voice hotkey or button and is limited to 30 seconds.
+By default, multilingual Whisper detects the language of each recording locally. The Russian Silero voice reads Russian replies; other replies use an installed Windows voice matching the detected language. The chosen speech rate, voice gender preference and X4 filters also apply to Windows voices. Install the corresponding speech voice in Windows language settings if needed, or explicitly choose cloud TTS. Russian pronunciation rules handle numbers and English names. Names in text responses retain their original spelling. Recording is activated by holding the voice hotkey or button and is limited to 30 seconds.
 
 Open `Settings.bat` → item 2 to select one of five local voices (`aidar`, `eugene`, `baya`, `kseniya`, `xenia`), adjust speaking speed and preview a sample.
 
@@ -290,7 +290,7 @@ In-game text or voice-related commands:
 - `/речь cloud` — explicitly enable paid cloud voice processing.
 - `/речь stt cloud`, `/речь tts local` — configure recognition and synthesis independently.
 
-Cloud recognition uses `gpt-transcribe`; cloud text-to-speech uses `gpt-realtime-2.1-mini` with the `marin` voice. Menu previews use local Silero so changing filters incurs no additional API charges. Local recognition failures do not automatically switch to paid processing.
+Cloud recognition uses `gpt-transcribe`; cloud text-to-speech uses `gpt-realtime-2.1-mini` with the `marin` voice. Menu previews use local Silero so changing filters incurs no additional API charges. Local voice failures do not automatically switch to paid processing.
 
 ### 5.11. X4 voice filters
 

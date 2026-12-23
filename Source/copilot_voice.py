@@ -17,6 +17,7 @@ import wave
 
 from local_voice import LocalVoice, VoiceSettings, ready as local_ready, recognize as local_recognize
 from voice_filters import filter_wav
+from windows_voice import detect_language, normalize_language, synthesize_windows
 
 STT_MODEL = "gpt-transcribe"
 TTS_MODEL = "gpt-realtime-2.1-mini"
@@ -106,10 +107,10 @@ class Recorder:
             self.pcm.clear()
 
 
-def transcribe(key: str, wav: bytes) -> str:
+def transcribe(key: str, wav: bytes, *, language_callback=None) -> str:
     boundary = "x4-copilot-" + uuid.uuid4().hex
     body = bytearray()
-    for name, value in (("model", STT_MODEL), ("response_format", "json"), ("languages[]", "ru"), ("languages[]", "en")):
+    for name, value in (("model", STT_MODEL), ("response_format", "json")):
         body.extend(f'--{boundary}\r\nContent-Disposition: form-data; name="{name}"\r\n\r\n{value}\r\n'.encode())
     body.extend(f'--{boundary}\r\nContent-Disposition: form-data; name="file"; filename="question.wav"\r\nContent-Type: audio/wav\r\n\r\n'.encode())
     body.extend(wav)
@@ -128,6 +129,10 @@ def transcribe(key: str, wav: bytes) -> str:
     text = result.get("text") if isinstance(result, dict) else None
     if not isinstance(text, str) or not text.strip():
         raise RuntimeError("Не удалось разобрать речь. Попробуй ещё раз.")
+    if language_callback:
+        languages = result.get("languages") or []
+        if isinstance(languages, list) and len(languages) == 1 and isinstance(languages[0], dict) and isinstance(languages[0].get("code"), str):
+            language_callback(languages[0]["code"])
     return text.strip()
 
 
@@ -203,6 +208,8 @@ class VoiceSession:
         self.canceled = threading.Event()
         self.play_lock = threading.Lock()
         self.output_thread = None
+        self.question_language = None
+        self.question_text = ""
 
     @property
     def busy(self) -> bool:
@@ -229,10 +236,19 @@ class VoiceSession:
 
     def finish(self) -> str:
         audio = self.recorder.finish()
+        self.question_language = None
+        self.question_text = ""
+
+        def set_language(language):
+            self.question_language = normalize_language(language)
+
         if self.settings.stt == "local":
             print("Local Whisper: recognizing speech...", flush=True)
-            return local_recognize(audio)
-        return transcribe(self.key, audio)
+            text = local_recognize(audio, language_callback=set_language)
+        else:
+            text = transcribe(self.key, audio, language_callback=set_language)
+        self.question_text = text
+        return text
 
     def cancel(self) -> None:
         self.recorder.cancel()
@@ -244,13 +260,22 @@ class VoiceSession:
         mode = "local" if local_only else self.settings.tts
         speaker, rate = self.settings.speaker, self.settings.rate
         voice_filter, comm_filter = self.settings.voice_filter, self.settings.comm_filter
+        # Notifications use their existing Russian voice; questions retain the
+        # recognized language, including short replies such as "Yes" or "Да".
+        language_hint = "ru" if local_only else self.question_language
+        question = self.question_text
 
         def worker():
             status = "done"
             try:
                 if mode == "local":
-                    print(f"Local Silero: {speaker} / {rate}", flush=True)
-                    wav = self.local_voice.synthesize(answer, speaker, rate, canceled)
+                    language = language_hint or (detect_language(question) if question else "ru")
+                    if language.split("-")[0].lower() == "ru":
+                        print(f"Local Silero: {speaker} / {rate}", flush=True)
+                        wav = self.local_voice.synthesize(answer, speaker, rate, canceled)
+                    else:
+                        print(f"Local Windows voice: {language} / {rate}", flush=True)
+                        wav = synthesize_windows(answer, language, speaker, rate, canceled)
                 else:
                     wav = synthesize(self.key, answer, canceled)
                 if not canceled.is_set():

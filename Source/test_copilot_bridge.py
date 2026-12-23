@@ -237,6 +237,10 @@ class BridgeTests(unittest.TestCase):
         self.assertEqual(telemetry["inventory_search"]["matches"][0]["ware_id"], "inv_steak")
         self.assertEqual(payload["input"][-3]["content"], question)
         self.assertEqual(payload["input"][-2]["content"], expected)
+        english = bot.local_answer("Where can I find Стейк аргну?")
+        self.assertIn("4 units", english)
+        self.assertIn("Last observation:", english)
+        urlopen.assert_not_called()
 
     def test_session_memory_keeps_older_exchanges_without_more_request_messages(self):
         with TemporaryDirectory() as folder:
@@ -452,6 +456,18 @@ class BridgeTests(unittest.TestCase):
         result = Copilot(Path("log")).process(b"Q|1|6869").decode().split("|")
         self.assertEqual(result[:2], ["A", "1"])
         self.assertIn("Аргон", bytes.fromhex(result[2]).decode())
+
+    @patch("copilot_bridge.compact_stock_answer", return_value=None)
+    @patch("copilot_bridge.snapshot", return_value={})
+    def test_english_question_uses_language_adaptive_model(self, snapshot, compact):
+        bot = Copilot(Path("log"), "not-a-real-key")
+        question = "Where can I buy antimatter cells?"
+        self.assertIsNone(bot.local_answer(question))
+        self.assertEqual(compact.call_args.kwargs["language"], "en")
+        payload = json.loads(bot.answer_request(question).data)
+        self.assertIn("на языке последнего вопроса", payload["instructions"])
+        self.assertNotIn("Отвечай по-русски", payload["instructions"])
+        self.assertIn(question, payload["input"][-1]["content"])
 
     @patch("copilot_bridge.request.urlopen")
     @patch("copilot_bridge.snapshot", return_value={"player": {"sector": "Аргон"},

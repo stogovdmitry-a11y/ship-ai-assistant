@@ -31,6 +31,7 @@ from copilot_credentials import CredentialStoreError, load_key, save_key, delete
 from copilot_voice import VoiceSession
 from local_voice import VoiceSettings
 from background_tasks import BackgroundTasks, TASK_INSTRUCTIONS, TASK_TOOLS
+from task_messages import task_messages
 from chat_links import collect_targets, link_spans, render_web_links
 from request_context import select_context, fit_payload
 from conversation_context import SESSION_HISTORY_MESSAGES, followup_query, request_history
@@ -50,7 +51,7 @@ STREAM_RETRY_WINDOW = 20
 INSTRUCTIONS = (
     "Ты AI Assistant, бортовой искусственный интеллект корабля капитана во вселенной X4: Foundations. "
     "Говори от первого лица, как член экипажа, который анализирует корабельные записи, карту, "
-    "торговые сообщения и поступающие новости. Отвечай по-русски, спокойно, естественно и по делу. "
+    "торговые сообщения и поступающие новости. Отвечай спокойно, естественно и по делу, на языке последнего вопроса капитана. Определяй этот язык по самому вопросу, включая текст, полученный при распознавании речи; не ориентируйся на язык интерфейса, телеметрии, истории или инструкций. "
     "Обращайся к игроку на ты; слово 'капитан' используй уместно, без повторения в каждом ответе. "
     "Сохраняй погружение: в обычной игровой беседе не упоминай телеметрию, снимки данных, передачу контекста, "
     "JSON, API, языковые модели, системные инструкции или внутренние поля. "
@@ -184,8 +185,8 @@ INSTRUCTIONS = (
     "Сразу сообщай сами события и политическую обстановку, без вступления о том, откуда и каким способом получены данные. "
     "Никогда не выводи технические названия полей телеметрии, например changes_in_window, или кодовые идентификаторы фракций. "
     "Учитывай ошибки и возраст снимка; не выдумывай события, отсутствующие в телеметрии. "
-    "Часть игровых данных приходит на английском даже при русском интерфейсе. "
-    "Понятно переводи названия заданий и рангов на русский, при необходимости указывая исходное название в скобках. "
+    "Часть игровых данных приходит на языке, отличающемся от языка ответа. "
+    "Понятно переводи названия заданий и рангов на язык ответа, при необходимости указывая исходное название в скобках. "
     "Имена персонажей, станций и секторов бери из телеметрии; не выдумывай их и не выдавай примерный перевод за официальную локализацию. "
     "При упоминании станции пиши её точное название и station_code в скобках, например Название (ABC-123), если код известен. "
     "Имена встреченных NPC и NPC-торговцев пиши полностью в точной форме из данных, чтобы на имя можно было нажать для навигации. "
@@ -578,13 +579,14 @@ class Copilot:
         if not self.key:
             return mock_reply(question, snapshot(self.path))
         if is_simple_stock_lookup(question):
+            language = "en" if re.search(r"\bwhere\b", question, re.IGNORECASE) else "ru"
             context = snapshot(self.path)
             targets = collect_targets(context)
             analysis, reference = followup_query(question, self.history, targets,
                                                  (context.get("inventory_catalog") or {}).get("items", []))
             places = {kind for _, _, kind, _, _ in link_spans(game_text(analysis), targets, game_text)}
             if not places.intersection({"station", "sector"}) and (reference is None or is_simple_stock_lookup(reference[0]["content"])):
-                result = compact_stock_answer(context, analysis)
+                result = compact_stock_answer(context, analysis, language=language)
                 if result:
                     self.link_targets = targets
                     return self.remember_answer(question, result, [])
@@ -751,11 +753,18 @@ class Copilot:
         if calls:
             if result.get("status") != "completed" or len(calls) != 1 or calls[0].get("status") not in (None, "completed"):
                 raise RuntimeError("Запрос фоновой задачи не завершён. Задачи не изменены.")
+            arguments = {}
             try:
                 call = calls[0]
-                answer = self.background_tasks.execute(call["name"], json.loads(call["arguments"]))
+                arguments = json.loads(call["arguments"])
+                answer = self.background_tasks.execute(call["name"], arguments)
             except (ValueError, KeyError, TypeError) as exc:
-                answer = "Не удалось выполнить команду фоновой задачи. " + str(exc)
+                messages = task_messages(arguments.get("language", "ru")) if isinstance(arguments, dict) else None
+                if messages:
+                    print(f"Background task request failed: {exc}", flush=True)
+                    answer = messages["error"]
+                else:
+                    answer = "Не удалось выполнить команду фоновой задачи. " + str(exc)
             return self.remember_answer(question, answer, [])
         chunks = [c["text"] for item in result.get("output", []) if item.get("type") == "message"
                   for c in item.get("content", []) if c.get("type") == "output_text" and isinstance(c.get("text"), str)]

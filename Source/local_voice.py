@@ -1,4 +1,4 @@
-"""Offline Russian speech recognition and synthesis for X4 Copilot.
+"""Offline multilingual speech recognition and Russian synthesis for X4 Copilot.
 
 Models are installed explicitly by InstallLocalVoice.bat, never fetched while playing.
 Only Whisper's short-lived input/output files touch disk; no recordings are retained.
@@ -155,7 +155,7 @@ def mono_16k(wav: bytes) -> bytes:
     return out.getvalue()
 
 
-def recognize(wav: bytes) -> str:
+def recognize(wav: bytes, *, language_callback=None) -> str:
     exe = whisper_exe()
     if exe is None or not WHISPER_MODEL.is_file():
         raise RuntimeError(INSTALL_MESSAGE)
@@ -164,15 +164,19 @@ def recognize(wav: bytes) -> str:
             folder = Path(temp)
             audio, output = folder / "question.wav", folder / "transcript"
             audio.write_bytes(mono_16k(wav))
-            result = subprocess.run([str(exe), "-m", str(WHISPER_MODEL), "-f", str(audio), "-l", "ru", "-t", str(THREADS),
+            result = subprocess.run([str(exe), "-m", str(WHISPER_MODEL), "-f", str(audio), "-l", "auto", "-t", str(THREADS),
                                      "-ng", "-nt", "-otxt", "-of", str(output)], cwd=exe.parent, capture_output=True,
                                     timeout=50, creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
             if result.returncode != 0:
                 raise RuntimeError("Whisper не смог распознать запись. Запусти InstallLocalVoice.bat для проверки установки.")
             text = output.with_suffix(".txt").read_text(encoding="utf-8-sig").strip()
+            if language_callback and result.stderr:
+                match = re.search(rb"auto-detected language:\s*([a-z-]+)", result.stderr)
+                if match:
+                    language_callback(match.group(1).decode("ascii"))
     except (OSError, ValueError, ImportError, subprocess.TimeoutExpired):
         raise RuntimeError("Ошибка локального распознавания. Проверь установку моделей и микрофон.") from None
-    if not text or not re.search(r"[A-Za-zА-Яа-яЁё0-9]", text):
+    if not text or not any(char.isalnum() for char in text):
         raise RuntimeError("Не удалось разобрать речь. Попробуй ещё раз.")
     return " ".join(text.split())
 

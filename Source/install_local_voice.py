@@ -76,7 +76,7 @@ def main() -> None:
     print("X4 Ship AI Assistant: local voice installation. CPU models; no OpenAI request.", flush=True)
     print("The first install downloads several hundred MB and requires free disk space.", flush=True)
     MODELS.mkdir(parents=True, exist_ok=True)
-    subprocess.run([sys.executable, "-m", "pip", "install", "numpy", "sounddevice", "websocket-client", "cmudict"], check=True)
+    subprocess.run([sys.executable, "-m", "pip", "install", "numpy", "sounddevice", "websocket-client", "cmudict", "langid"], check=True)
     subprocess.run([sys.executable, "-m", "pip", "install", "torch", "--index-url", "https://download.pytorch.org/whl/cpu"], check=True)
     download(SILERO_URL, SILERO_FILE)
     download(WHISPER_URL, WHISPER_MODEL, WHISPER_SHA256)

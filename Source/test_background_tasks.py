@@ -435,6 +435,18 @@ class BackgroundTasksTests(unittest.TestCase):
         self.assertIn("#2", answer)
         self.assertEqual(self.monitor.tasks[2].rule["value"], 1200)
 
+    def test_english_task_confirmations_are_localized(self):
+        rule = simple_rule("Balance reaches 1000 credits", "player", "balance_credits", 1000)
+        answer = self.monitor.execute("create_background_tasks", {"tasks": [rule], "language": "en"})
+        self.assertIn("Task #1 created: Balance reaches 1000 credits", answer)
+        self.assertIn("I will notify you once.", answer)
+        self.assertIn("already active", self.monitor.execute("create_background_tasks", {"tasks": [rule], "language": "en"}))
+        self.assertIn("Balance reaches 1000 credits", self.monitor.execute("list_background_tasks", {"language": "en"}))
+        self.assertEqual(self.monitor.execute("cancel_background_tasks", {"ids": [1], "all": False, "language": "en"}), "Stopped tasks #1.")
+        self.assertEqual(self.monitor.execute("list_background_tasks", {"language": "en"}), "No active background tasks.")
+        timer = {"title": "Check trade", "dataset": "game_timer", "delay_seconds": 1200, "repeat": False}
+        self.assertIn("1200 s, game time", self.monitor.execute("create_background_tasks", {"tasks": [timer], "language": "en"}))
+
     def test_invalid_multi_rule_call_is_atomic(self):
         valid = simple_rule("Баланс", "player", "balance_credits", 1000)
         invalid = simple_rule("Нет такого поля", "player", "enemy_attacker", 1)
